@@ -54,9 +54,13 @@ img,video{display:block;max-width:100%}
 
 /* ---------- 커스텀 커서: 작은 별 ---------- */
 .cursor{position:fixed;top:0;left:0;width:22px;height:22px;background:var(--yellow);clip-path:var(--star);
-  pointer-events:none;z-index:999;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .3s;opacity:0;display:none;animation:spin 6s linear infinite}
-.cursor.big{width:46px;height:46px}
-@media (hover:hover) and (pointer:fine){.cursor{display:block} body,a,button{cursor:none}}
+  pointer-events:none;z-index:999;translate:-50% -50%;transition:width .25s,height .25s,opacity .3s;opacity:0;display:none;animation:spin 6s linear infinite}
+.cursor.big{width:46px;height:46px;opacity:.55!important}
+/* 정확한 클릭 지점: 마우스 위치에 딱 붙어 다니는 점 */
+.cursor-dot{position:fixed;top:0;left:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--ink);
+  pointer-events:none;z-index:1000;opacity:0;display:none;transition:opacity .3s, width .2s, height .2s, margin .2s}
+.cursor-dot.big{width:8px;height:8px;margin:-4px 0 0 -4px}
+@media (hover:hover) and (pointer:fine){.cursor,.cursor-dot{display:block} body,a,button{cursor:none}}
 
 /* ---------- 내비게이션 ---------- */
 nav{position:sticky;top:0;z-index:60;background:rgba(253,254,255,.92);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--rule)}
@@ -300,7 +304,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
 </style>
 </head>
 <body>
-<div class="cursor" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
 
 <div class="paper">
 
@@ -480,7 +484,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
         <div class="fbody">
           <div>
             <span class="date lbl">2026 · Web · Motion · Branding</span>
-            <h3>K-자작 브랜드 '뜨끈' 유형 테스트</h3>
+            <h3>K-뜨끈 유형 테스트</h3>
             <p>한국의 '뚝배기'와 스페인의 '소브레메사' 문화가 만난 로컬라이제이션 브랜딩 프로젝트예요. 웹, 모션, 캐릭터와 굿즈까지 브랜드 전체를 디자인했어요.</p>
             <div class="ftags"><span>Claude Code</span><span>Netlify</span><span>Illustrator</span><span>After Effects</span><span>GitHub</span></div>
             <!-- 링크가 생기면 아래 줄을 <a class="view lbl" href="주소" target="_blank" rel="noopener">View project ↗</a> 로 바꿔주세요 -->
@@ -585,16 +589,22 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* 커스텀 커서 */
-const cur = document.querySelector('.cursor');
+/* 별은 살짝 늦게 따라오고, 가운데 점이 실제 클릭 지점이에요 */
+const cur = document.querySelector('.cursor'), dot = document.querySelector('.cursor-dot');
 if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
   let x = innerWidth/2, y = innerHeight/2, cx = x, cy = y;
-  addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; cur.style.opacity = 1; });
-  (function loop(){ cx += (x-cx)*.2; cy += (y-cy)*.2; cur.style.left = cx+'px'; cur.style.top = cy+'px'; requestAnimationFrame(loop); })();
-  document.querySelectorAll('a, button, .tool').forEach(el => {
-    el.addEventListener('mouseenter', () => cur.classList.add('big'));
-    el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+  addEventListener('mousemove', e => {
+    x = e.clientX; y = e.clientY;
+    dot.style.transform = `translate(${x}px, ${y}px)`;
+    cur.style.opacity = 1; dot.style.opacity = 1;
   });
-} else { cur.remove(); }
+  document.addEventListener('mouseleave', () => { cur.style.opacity = 0; dot.style.opacity = 0; });
+  (function loop(){ cx += (x-cx)*.35; cy += (y-cy)*.35; cur.style.left = cx+'px'; cur.style.top = cy+'px'; requestAnimationFrame(loop); })();
+  document.querySelectorAll('a, button, .tool').forEach(el => {
+    el.addEventListener('mouseenter', () => { cur.classList.add('big'); dot.classList.add('big'); });
+    el.addEventListener('mouseleave', () => { cur.classList.remove('big'); dot.classList.remove('big'); });
+  });
+} else { cur.remove(); dot.remove(); }
 
 /* 스크롤 등장 + 손그림 선 그리기 */
 const io = new IntersectionObserver(es => es.forEach(e => {
