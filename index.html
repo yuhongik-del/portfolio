@@ -149,16 +149,18 @@ section{padding:100px 0}
 .folders{position:relative}
 .folder{position:sticky;top:76px;margin-bottom:70px}
 .folder:last-child{margin-bottom:0}
-.tab{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 48px 0 20px;margin-left:calc(var(--i) * 170px);margin-bottom:-1px;
+.tab{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 48px 0 20px;margin-left:calc(var(--i) * 170px);margin-bottom:-1px;
   clip-path:polygon(0 0,80% 0,100% 100%,0 100%)}
 .fbody{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;padding:46px 46px 50px;min-height:440px;align-items:center}
 .f-navy .tab,.f-navy .fbody{background:var(--ink);color:#fff}
 .f-yellow .tab,.f-yellow .fbody{background:var(--yellow)}
 .f-blue .tab,.f-blue .fbody{background:var(--blue);color:#fff}
 .f-sky .tab,.f-sky .fbody{background:var(--sky)}
+.f-cream .tab,.f-cream .fbody{background:var(--yellow-2)}
 .date{display:flex;align-items:center;gap:8px;opacity:.85}
 .date::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
-.fbody h3{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem, 5vw, 3.8rem);line-height:1;letter-spacing:-.03em;margin:18px 0 12px}
+.fbody h3{font-family:var(--display);font-weight:800;font-size:clamp(2rem, 4.2vw, 3.1rem);line-height:1.15;letter-spacing:-.03em;margin:18px 0 12px;word-break:keep-all}
+.fbody h3 small{display:block;font:500 1rem var(--mono);letter-spacing:.04em;opacity:.8;margin-top:8px}
 .fbody p{opacity:.85;max-width:380px}
 .ftags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
 .ftags span{border:1.5px solid currentColor;border-radius:999px;padding:2px 10px;font:500 .68rem var(--mono);text-transform:uppercase;letter-spacing:.05em}
@@ -181,6 +183,10 @@ section{padding:100px 0}
 .m3 .a{width:26%;aspect-ratio:1;background:var(--blue);animation:spin 6s linear infinite;border-radius:22px}
 .m3 .b{width:46%;aspect-ratio:1;border-radius:50%;border-style:dashed;animation:spin 14s linear infinite reverse}
 .m4 .a,.m4 .b,.m4 .c{width:11%;height:46%;border-radius:999px;animation:eq 1s ease-in-out infinite alternate}
+.m5{background:var(--sky-2)}
+.m5 .a{width:62%;height:58%;background:#fff;border-radius:10px}
+.m5 .b{width:62%;height:13%;top:21%;background:var(--yellow);border-radius:10px 10px 0 0}
+.m5 .c{width:7%;aspect-ratio:1;border-radius:50%;background:var(--blue);top:52%;left:40%;animation:orbit 3s ease-in-out infinite}
 .m4 .a{background:var(--blue);left:29%} .m4 .b{background:var(--sky);left:44%;animation-delay:.2s} .m4 .c{background:var(--yellow);left:59%;animation-delay:.4s}
 
 .more-row{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);
@@ -322,7 +328,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
   .b1{right:-24px;top:-80px;width:96px;height:96px;font-size:.55rem}
   .pill{left:-6px;bottom:-24px;font-size:1.2rem}
   .folder{position:relative;top:auto;margin-bottom:28px}
-  .tab{margin-left:calc(var(--i) * 40px)}
+  .tab{margin-left:calc(var(--i) * 30px);padding:0 40px 0 16px}
   .fbody{grid-template-columns:1fr;padding:30px 24px 34px;gap:30px;min-height:0}
   .play-grid{grid-template-columns:1fr}
   .sky .squig,.mailbox svg,.goodstuff svg.curl{display:none}
@@ -460,7 +466,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
         <span class="hand-label">selected works</span>
         <h2 class="big-head">Things I've<br><span class="hl-tag">moved</span><span class="ico ico-play" role="img" aria-label="재생 버튼"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="rip" cx="32" cy="32" r="27" fill="none" stroke="#5B8DEF" stroke-width="2.5"/><circle class="btn-c" cx="32" cy="32" r="27" fill="#1D2A4D"/><path class="tri" d="M27 21 L45 32 L27 43 Z" fill="#FFD866" stroke="#FFD866" stroke-width="2" stroke-linejoin="round"/></svg></span></h2>
       </div>
-      <span class="mono">( 04 projects · 2025 — 2026 )</span>
+      <span class="mono">( 05 projects · 2026 )</span>
     </div>
 
     <div class="folders">
@@ -468,14 +474,14 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
         <span class="tab mono">✦ Project 01</span>
         <div class="fbody">
           <div>
-            <span class="date mono">2026 · Motion Graphics</span>
-            <h3>Project Title</h3>
-            <p>프로젝트를 한두 줄로 소개하는 문장이 들어가요. 무엇을, 왜 만들었는지 짧게 적어주세요.</p>
-            <div class="ftags"><span>After Effects</span><span>Illustrator</span></div>
-            <a class="view mono" href="https://www.behance.net/ddbetruth" target="_blank" rel="noopener">View project ↗</a>
+            <span class="date mono">2026 · Card Content Design</span>
+            <h3>스피캣 카드 콘텐츠 디자인</h3>
+            <p>기록, 정리, 가계부까지. AI 음성인식 라이프스타일 앱 '스피캣'의 카드 콘텐츠를 디자인했어요.</p>
+            <div class="ftags"><span>Photoshop</span><span>ChatGPT</span></div>
+            <a class="view mono" href="https://www.behance.net/gallery/255158095/_" target="_blank" rel="noopener">View project ↗</a>
           </div>
           <div class="frame"><span class="tape"></span><span class="tape r"></span>
-            <div class="media m1"><span class="ph-note">썸네일 영상 자리</span><div class="shape a"></div><div class="shape b"></div></div>
+            <div class="media m3"><span class="ph-note">썸네일 이미지 자리</span><div class="shape b"></div><div class="shape a"></div></div>
           </div>
         </div>
       </article>
@@ -484,11 +490,11 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
         <span class="tab mono">✦ Project 02</span>
         <div class="fbody">
           <div>
-            <span class="date mono">2026 · 2D Animation</span>
-            <h3>Project Title</h3>
-            <p>프로젝트를 한두 줄로 소개하는 문장이 들어가요. 무엇을, 왜 만들었는지 짧게 적어주세요.</p>
-            <div class="ftags"><span>After Effects</span><span>Procreate</span></div>
-            <a class="view mono" href="https://www.behance.net/ddbetruth" target="_blank" rel="noopener">View project ↗</a>
+            <span class="date mono">2026 · Motion Graphics</span>
+            <h3>한국제다 리브랜딩<small>인포그래픽 비디오</small></h3>
+            <p>국내 70년 전통차 브랜드 '한국제다'의 이야기를 담은 인포메이션 영상 디자인 프로젝트예요.</p>
+            <div class="ftags"><span>After Effects</span><span>Figma</span><span>Illustrator</span><span>Photoshop</span></div>
+            <a class="view mono" href="https://www.behance.net/gallery/260229347/Hankook_Tea-motion-graphic-video" target="_blank" rel="noopener">View project ↗</a>
           </div>
           <div class="frame"><span class="tape"></span><span class="tape r"></span>
             <div class="media m2"><span class="ph-note">썸네일 영상 자리</span><div class="shape a"></div><div class="shape b"></div></div>
@@ -500,14 +506,14 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
         <span class="tab mono">✦ Project 03</span>
         <div class="fbody">
           <div>
-            <span class="date mono">2025 · Visual Identity</span>
-            <h3>Project Title</h3>
-            <p>프로젝트를 한두 줄로 소개하는 문장이 들어가요. 무엇을, 왜 만들었는지 짧게 적어주세요.</p>
-            <div class="ftags"><span>Illustrator</span><span>Figma</span></div>
-            <a class="view mono" href="https://www.behance.net/ddbetruth" target="_blank" rel="noopener">View project ↗</a>
+            <span class="date mono">2026 · 3D Motion Graphics</span>
+            <h3>소년기자의 방</h3>
+            <p>언리얼 엔진으로 구현한 소년기자의 방. 공간의 분위기를 따라가는 인테리어 시네마틱 영상이에요.</p>
+            <div class="ftags"><span>Unreal Engine</span><span>After Effects</span><span>Pixabay</span></div>
+            <a class="view mono" href="https://www.behance.net/gallery/260229723/Journalists-room" target="_blank" rel="noopener">View project ↗</a>
           </div>
           <div class="frame"><span class="tape"></span><span class="tape r"></span>
-            <div class="media m3"><span class="ph-note">썸네일 이미지 자리</span><div class="shape b"></div><div class="shape a"></div></div>
+            <div class="media m1"><span class="ph-note">썸네일 영상 자리</span><div class="shape a"></div><div class="shape b"></div></div>
           </div>
         </div>
       </article>
@@ -516,17 +522,34 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
         <span class="tab mono">✦ Project 04</span>
         <div class="fbody">
           <div>
-            <span class="date mono">2025 · Illustration</span>
-            <h3>Project Title</h3>
-            <p>프로젝트를 한두 줄로 소개하는 문장이 들어가요. 무엇을, 왜 만들었는지 짧게 적어주세요.</p>
-            <div class="ftags"><span>Procreate</span><span>Photoshop</span></div>
-            <a class="view mono" href="https://www.behance.net/ddbetruth" target="_blank" rel="noopener">View project ↗</a>
+            <span class="date mono">2026 · Character Design</span>
+            <h3>조아 &amp; 모아 캐릭터 디자인</h3>
+            <p>2026 조아스 펫라이프 캐릭터 디자인 공모전 출품작. 주인을 사랑하는 조아와 귀여운 털뭉치 모아를 그렸어요.</p>
+            <div class="ftags"><span>Illustrator</span></div>
+            <a class="view mono" href="https://www.behance.net/gallery/255647955/_" target="_blank" rel="noopener">View project ↗</a>
           </div>
           <div class="frame"><span class="tape"></span><span class="tape r"></span>
             <div class="media m4"><span class="ph-note">썸네일 이미지 자리</span><div class="shape a"></div><div class="shape b"></div><div class="shape c"></div></div>
           </div>
         </div>
       </article>
+
+      <article class="folder f-cream" style="--i:4" data-video="">
+        <span class="tab mono">✦ Project 05</span>
+        <div class="fbody">
+          <div>
+            <span class="date mono">2026 · Web Design</span>
+            <h3>사이트 이름 (준비 중)<small>Built with Claude Code</small></h3>
+            <p>Claude Code로 직접 만들고 론칭한 웹사이트예요. 소개 문장이 들어갈 자리예요.</p>
+            <div class="ftags"><span>Claude Code</span><span>HTML/CSS</span></div>
+            <a class="view mono" href="#" target="_blank" rel="noopener">View project ↗</a>
+          </div>
+          <div class="frame"><span class="tape"></span><span class="tape r"></span>
+            <div class="media m5"><span class="ph-note">사이트 화면 자리</span><div class="shape a"></div><div class="shape b"></div><div class="shape c"></div></div>
+          </div>
+        </div>
+      </article>
+
     </div>
 
     <a class="more-row reveal" href="https://www.behance.net/ddbetruth" target="_blank" rel="noopener">
