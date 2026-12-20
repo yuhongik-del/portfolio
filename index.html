@@ -173,6 +173,10 @@ section{padding:100px 0}
 .media{position:relative;aspect-ratio:16/10;overflow:hidden;display:grid;place-items:center;border:1.5px solid var(--ink)}
 .media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .media .ph-note{top:10px;bottom:auto;left:10px;transform:none;z-index:2}
+.media img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.folder:hover .media img{transform:scale(1.04)}
+.media.contain{background:#E6E5FD}
+.media.contain img{object-fit:contain}
 /* 영상 전 임시 모션 도형 */
 .shape{position:absolute;border:2px solid var(--ink)}
 .m1{background:var(--sky-2)} .m2{background:#fff} .m3{background:var(--yellow-2)} .m4{background:#fff}
@@ -427,8 +431,8 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
       <div class="polaroid p1">
         <span class="tape"></span><span class="tape b"></span>
         <div class="ph">
-          <!-- 프로필 사진: 아래 두 줄을 <img src="assets/profile.jpg" alt="유현지 프로필 사진"> 로 바꿔주세요 -->
-          <span class="face">H:)</span><span class="ph-note">프로필 사진 자리</span>
+          <!-- 프로필 사진: assets/profile.jpg -->
+          <img src="assets/profile.jpg" alt="유현지 프로필 사진">
         </div>
         <span class="cap">it's me!</span>
       </div>
@@ -481,7 +485,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
             <a class="view mono" href="https://www.behance.net/gallery/255158095/_" target="_blank" rel="noopener">View project ↗</a>
           </div>
           <div class="frame"><span class="tape"></span><span class="tape r"></span>
-            <div class="media m3"><span class="ph-note">썸네일 이미지 자리</span><div class="shape b"></div><div class="shape a"></div></div>
+            <div class="media contain"><img src="assets/spicat.jpg" alt="스피캣 카드 콘텐츠 디자인 썸네일" loading="lazy"></div>
           </div>
         </div>
       </article>
@@ -497,7 +501,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
             <a class="view mono" href="https://www.behance.net/gallery/260229347/Hankook_Tea-motion-graphic-video" target="_blank" rel="noopener">View project ↗</a>
           </div>
           <div class="frame"><span class="tape"></span><span class="tape r"></span>
-            <div class="media m2"><span class="ph-note">썸네일 영상 자리</span><div class="shape a"></div><div class="shape b"></div></div>
+            <div class="media"><img src="assets/hankook-tea.jpg" alt="한국제다 인포그래픽 비디오 썸네일: 찻잎을 따는 손 일러스트" loading="lazy"></div>
           </div>
         </div>
       </article>
@@ -513,7 +517,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
             <a class="view mono" href="https://www.behance.net/gallery/260229723/Journalists-room" target="_blank" rel="noopener">View project ↗</a>
           </div>
           <div class="frame"><span class="tape"></span><span class="tape r"></span>
-            <div class="media m1"><span class="ph-note">썸네일 영상 자리</span><div class="shape a"></div><div class="shape b"></div></div>
+            <div class="media"><img src="assets/journalists-room.jpg" alt="소년기자의 방 시네마틱 장면: 햇살이 드는 책상과 타자기" loading="lazy"></div>
           </div>
         </div>
       </article>
@@ -529,7 +533,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
             <a class="view mono" href="https://www.behance.net/gallery/255647955/_" target="_blank" rel="noopener">View project ↗</a>
           </div>
           <div class="frame"><span class="tape"></span><span class="tape r"></span>
-            <div class="media m4"><span class="ph-note">썸네일 이미지 자리</span><div class="shape a"></div><div class="shape b"></div><div class="shape c"></div></div>
+            <div class="media"><img src="assets/joa-moa.jpg" alt="조아와 모아 캐릭터 디자인 시트" loading="lazy"></div>
           </div>
         </div>
       </article>
