@@ -138,6 +138,14 @@ section{padding:100px 0}
 .hl-tag{display:inline-block;background:var(--yellow);padding:0 .16em;rotate:-3deg;border-radius:6px}
 .hl-white{display:inline-block;background:#fff;padding:0 .16em;rotate:-3deg;border-radius:10px}
 
+
+/* 제목 호버: 글자가 하나씩 통통 뛰어요 (화면에 처음 보일 때도 한 번) */
+.wd{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;transition:color .3s}
+.hd-anim .ch{animation:hop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--d) * 30ms)}
+.hl-tag,.hl-white{transition:rotate .45s cubic-bezier(.3,1.7,.5,1), scale .45s cubic-bezier(.3,1.7,.5,1)}
+.hd:hover .hl-tag,.hd:hover .hl-white{rotate:2deg;scale:1.04}
+@keyframes hop{0%{transform:none}40%{transform:translateY(-.14em) rotate(-6deg);color:var(--blue)}100%{transform:none}}
 /* ---------- About ---------- */
 .about{position:relative;text-align:center;min-height:540px}
 .about .hand-label{position:absolute;left:0;top:-40px}
@@ -158,9 +166,11 @@ section{padding:100px 0}
 .mark span{position:relative}
 
 .tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:620px;margin:46px auto 0}
-.tool{font-weight:800;font-size:1.05rem;letter-spacing:-.01em;padding:11px 28px;transition:transform .3s cubic-bezier(.3,1.7,.5,1), font-weight .3s;
+.tool{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:-.01em;padding:10px 28px 10px 24px;transition:transform .3s cubic-bezier(.3,1.7,.5,1), font-weight .3s;
   clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
 .tool:hover{transform:rotate(-4deg) scale(1.08);font-weight:900}
+.tool svg{width:28px;height:28px;flex:none;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.tool:hover svg{transform:rotate(-12deg) scale(1.15)}
 .tool.y{background:var(--yellow)} .tool.b{background:var(--blue);color:#fff} .tool.s{background:var(--sky)} .tool.n{background:var(--ink);color:#fff}
 
 /* ---------- Work: 폴더 탭 프로젝트 (스크롤하면 차곡차곡 쌓여요) ---------- */
@@ -405,11 +415,11 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
     </div>
 
     <div class="tools">
-      <span class="tool y">After Effects</span>
-      <span class="tool b">Illustrator</span>
-      <span class="tool s">Photoshop</span>
-      <span class="tool n">Figma</span>
-      <span class="tool y">Procreate</span>
+      <span class="tool y"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.5" fill="#00005B"/><text x="12" y="16.3" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9999FF" font-family="Pretendard Variable, Pretendard, sans-serif" letter-spacing="-.3">Ae</text></svg>After Effects</span>
+      <span class="tool b"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.5" fill="#330000"/><text x="12" y="16.3" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FF9A00" font-family="Pretendard Variable, Pretendard, sans-serif" letter-spacing="-.3">Ai</text></svg>Illustrator</span>
+      <span class="tool s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.5" fill="#001E36"/><text x="12" y="16.3" text-anchor="middle" font-size="11.5" font-weight="800" fill="#31A8FF" font-family="Pretendard Variable, Pretendard, sans-serif" letter-spacing="-.3">Ps</text></svg>Photoshop</span>
+      <span class="tool n"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.5" fill="#fff"/><path d="M12 4.5H9.5a2.5 2.5 0 0 0 0 5H12z" fill="#F24E1E"/><path d="M12 4.5h2.5a2.5 2.5 0 0 1 0 5H12z" fill="#FF7262"/><path d="M12 9.5H9.5a2.5 2.5 0 0 0 0 5H12z" fill="#A259FF"/><circle cx="14.5" cy="12" r="2.5" fill="#1ABCFE"/><path d="M9.5 14.5H12V17a2.5 2.5 0 1 1-2.5-2.5z" fill="#0ACF83"/></svg>Figma</span>
+      <span class="tool y"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="pcg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF6A88"/><stop offset=".5" stop-color="#FFC371"/><stop offset="1" stop-color="#5BC0FF"/></linearGradient></defs><rect width="24" height="24" rx="5.5" fill="#16161C"/><path d="M5.5 18.5C8 12 12.5 7.5 18.5 5.5 17 10.5 12.5 15.5 5.5 18.5z" fill="url(#pcg)"/><circle cx="16.6" cy="7.4" r="1.1" fill="#fff"/></svg>Procreate</span>
     </div>
   </div>
 </section>
@@ -487,8 +497,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
             <h3>K-뜨끈 유형 테스트</h3>
             <p>한국의 '뚝배기'와 스페인의 '소브레메사' 문화가 만난 로컬라이제이션 브랜딩 프로젝트예요. 웹, 모션, 캐릭터와 굿즈까지 브랜드 전체를 디자인했어요.</p>
             <div class="ftags"><span>Claude Code</span><span>Netlify</span><span>Illustrator</span><span>After Effects</span><span>GitHub</span></div>
-            <!-- 링크가 생기면 아래 줄을 <a class="view lbl" href="주소" target="_blank" rel="noopener">View project ↗</a> 로 바꿔주세요 -->
-            <span class="view lbl soon">Link coming soon ✦</span>
+            <a class="view lbl" href="https://tteukken.netlify.app/#/" target="_blank" rel="noopener">Visit site ↗</a>
           </div>
           <div class="frame"><span class="tape"></span><span class="tape r"></span>
             <div class="media"><img src="assets/tteukkeun.jpg" alt="뜨끈 유형 테스트 첫 화면: 뚝배기 속 캐릭터 일러스트와 오늘의 매움지수 질문" loading="lazy"></div>
@@ -687,6 +696,41 @@ addEventListener('scroll', () => {
   let idx = 0; secs.forEach((s,i) => { if (s.getBoundingClientRect().top < innerHeight*.4) idx = i; });
   links.forEach((l,i) => l.classList.toggle('on', i === idx));
 }, {passive:true});
+
+/* 제목 글자 나누기 + 호버 애니메이션 */
+document.querySelectorAll('.big-head, .contact h2').forEach(h => {
+  h.classList.add('hd');
+  const cl = h.cloneNode(true);
+  cl.querySelectorAll('svg, button, .sayhi').forEach(x => x.remove());
+  cl.querySelectorAll('br').forEach(x => x.replaceWith(' '));
+  const label = cl.textContent.replace(/\s+/g,' ').trim();
+  let n = 0;
+  const walk = node => {
+    [...node.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(' '); return; }
+          const w = document.createElement('span'); w.className = 'wd';
+          [...part].forEach(chr => { const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = chr; sp.style.setProperty('--d', n++); w.append(sp); });
+          frag.append(w);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1 && !c.matches('svg, button, .sayhi, br')) walk(c);
+    });
+  };
+  walk(h);
+  h.setAttribute('aria-label', label);
+  const play = () => {
+    if (reduce) return;
+    h.classList.remove('hd-anim'); void h.offsetWidth; h.classList.add('hd-anim');
+    clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('hd-anim'), 600 + n * 30);
+  };
+  h.addEventListener('mouseenter', play);
+  h.addEventListener('click', play);
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(play, 500); o.disconnect(); } }), {threshold:.6}).observe(h);
+});
 
 /* 이메일 복사 */
 document.getElementById('copy').addEventListener('click', () => {
