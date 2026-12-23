@@ -229,6 +229,15 @@ section{padding:100px 0}
 .view.soon:hover{gap:6px}
 .frame{position:relative;background:#fff;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:rotate(1.5deg);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .folder:hover .frame{transform:rotate(0) translateY(-6px)}
+.frame{display:block;color:var(--ink)}
+/* 사진 위 '바로가기' 배지: 마우스를 올리면 나타나고, 터치 기기에서는 항상 보여요 */
+.media::after{content:"";position:absolute;inset:0;background:rgba(23,23,23,.18);opacity:0;transition:opacity .3s;z-index:1}
+.peek{position:absolute;z-index:2;right:14px;bottom:14px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:999px;
+  padding:10px 16px;font-weight:800;box-shadow:3px 3px 0 var(--ink);opacity:0;translate:0 10px;transition:opacity .25s,translate .35s cubic-bezier(.3,1.5,.5,1)}
+.frame:hover .media::after{opacity:1}
+.frame:hover .peek{opacity:1;translate:0 0}
+.frame:active{transform:rotate(0) translateY(-2px) scale(.99)}
+@media (hover:none){.peek{opacity:1;translate:0 0;padding:5px 10px;right:8px;bottom:8px;font-size:.6rem;border-width:1.5px;box-shadow:2px 2px 0 var(--ink)}}
 .frame .tape{top:-12px;left:-18px;transform:rotate(-30deg);background:rgba(255,255,255,.75);box-shadow:0 1px 2px rgba(0,0,0,.1);z-index:2}
 .frame .tape.r{left:auto;right:-18px;transform:rotate(30deg)}
 .media{position:relative;aspect-ratio:16/10;overflow:hidden;display:grid;place-items:center;border:1.5px solid var(--ink)}
@@ -522,9 +531,9 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
             <div class="ftags"><span>After Effects</span><span>Figma</span><span>Illustrator</span><span>Photoshop</span></div>
             <a class="view lbl" href="https://www.behance.net/gallery/260229347/Hankook_Tea-motion-graphic-video" target="_blank" rel="noopener">View project ↗</a>
           </div>
-          <div class="frame"><span class="tape"></span><span class="tape r"></span>
-            <div class="media"><img src="assets/hankook-tea.jpg" alt="한국제다 인포그래픽 비디오 썸네일: 찻잎을 따는 손 일러스트" loading="lazy"></div>
-          </div>
+          <a class="frame" href="https://www.behance.net/gallery/260229347/Hankook_Tea-motion-graphic-video" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
+            <div class="media"><img src="assets/hankook-tea.jpg" alt="한국제다 인포그래픽 비디오 썸네일: 찻잎을 따는 손 일러스트" loading="lazy"><span class="peek lbl">View project ↗</span></div>
+          </a>
         </div>
       </article>
 
@@ -538,9 +547,9 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
             <div class="ftags"><span>Unreal Engine</span><span>After Effects</span><span>Pixabay</span></div>
             <a class="view lbl" href="https://www.behance.net/gallery/260229723/Journalists-room" target="_blank" rel="noopener">View project ↗</a>
           </div>
-          <div class="frame"><span class="tape"></span><span class="tape r"></span>
-            <div class="media"><img src="assets/journalists-room.jpg" alt="소년기자의 방 시네마틱 장면: 햇살이 드는 책상과 타자기" loading="lazy"></div>
-          </div>
+          <a class="frame" href="https://www.behance.net/gallery/260229723/Journalists-room" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
+            <div class="media"><img src="assets/journalists-room.jpg" alt="소년기자의 방 시네마틱 장면: 햇살이 드는 책상과 타자기" loading="lazy"><span class="peek lbl">View project ↗</span></div>
+          </a>
         </div>
       </article>
 
@@ -554,9 +563,9 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
             <div class="ftags"><span>Photoshop</span><span>ChatGPT</span></div>
             <a class="view lbl" href="https://www.behance.net/gallery/255158095/_" target="_blank" rel="noopener">View project ↗</a>
           </div>
-          <div class="frame"><span class="tape"></span><span class="tape r"></span>
-            <div class="media contain"><img src="assets/spicat.jpg" alt="스피캣 카드 콘텐츠 디자인 썸네일" loading="lazy"></div>
-          </div>
+          <a class="frame" href="https://www.behance.net/gallery/255158095/_" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
+            <div class="media contain"><img src="assets/spicat.jpg" alt="스피캣 카드 콘텐츠 디자인 썸네일" loading="lazy"><span class="peek lbl">View project ↗</span></div>
+          </a>
         </div>
       </article>
 
@@ -570,9 +579,9 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
             <div class="ftags"><span>Claude Code</span><span>Netlify</span><span>Illustrator</span><span>After Effects</span><span>GitHub</span></div>
             <a class="view lbl" href="https://tteukken.netlify.app/#/" target="_blank" rel="noopener">Visit site ↗</a>
           </div>
-          <div class="frame"><span class="tape"></span><span class="tape r"></span>
-            <div class="media"><img src="assets/tteukkeun.jpg" alt="뜨끈 유형 테스트 첫 화면: 뚝배기 속 캐릭터 일러스트와 오늘의 매움지수 질문" loading="lazy"></div>
-          </div>
+          <a class="frame" href="https://tteukken.netlify.app/#/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
+            <div class="media"><img src="assets/tteukkeun.jpg" alt="뜨끈 유형 테스트 첫 화면: 뚝배기 속 캐릭터 일러스트와 오늘의 매움지수 질문" loading="lazy"><span class="peek lbl">Visit site ↗</span></div>
+          </a>
         </div>
       </article>
 
@@ -586,9 +595,9 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
             <div class="ftags"><span>Claude Code</span><span>HTML/CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
             <a class="view lbl" href="https://github.com/yuhongik-del/portfolio" target="_blank" rel="noopener">View code on GitHub ↗</a>
           </div>
-          <div class="frame"><span class="tape"></span><span class="tape r"></span>
-            <div class="media"><img src="assets/portfolio-site.jpg" alt="Hyun 포트폴리오 웹사이트 첫 화면" loading="lazy"></div>
-          </div>
+          <a class="frame" href="https://github.com/yuhongik-del/portfolio" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
+            <div class="media"><img src="assets/portfolio-site.jpg" alt="Hyun 포트폴리오 웹사이트 첫 화면" loading="lazy"><span class="peek lbl">View code on GitHub ↗</span></div>
+          </a>
         </div>
       </article>
     </div>
