@@ -659,7 +659,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
 <section id="contact">
   <div class="wrap contact reveal">
     <div class="c-wrap"><span class="sayhi" aria-hidden="true">say hi!</span>
-    <h2>Got something<br>to <em>move?</em></h2>
+    <h2>Let's make<br>something <em>move.</em></h2>
       <button class="burst b-contact" type="button" aria-label="별 스티커: 클릭하면 문구가 바뀌어요" data-msgs="Open to|New work;Let's|Talk;Say|Hi!">
         <span class="bin"><span class="bxw"><span class="bx"></span></span><span class="bt"><b>Open to</b><i class="sep"></i><b>New work</b></span></span>
       </button>
@@ -737,7 +737,10 @@ const bursts = [...document.querySelectorAll('.burst')].map(el => {
       el.style.setProperty('--dx', dx+'px'); el.style.setProperty('--dy', dy+'px');
     }
   });
-  el.addEventListener('pointerup', () => { if (down && !moved) poke(st); down = null; });
+  const end = () => { const click = down && !moved; down = null; if (click) poke(st); };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', () => { down = null; });
+  el.addEventListener('lostpointercapture', () => { down = null; });
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(st); } });
   new IntersectionObserver(es => { st.vis = es[0].isIntersecting; }).observe(el);
   return st;
@@ -748,7 +751,7 @@ function poke(st){
   st.el.querySelector('.bt').innerHTML = `<b>${a}</b><i class="sep"></i><b>${b}</b>`;
   st.rot += 120; st.bx.style.rotate = st.rot + 'deg';
   if (reduce) return;
-  st.el.querySelector('.bin').animate([{scale:1},{scale:.82},{scale:1.18},{scale:1}], {duration:500, easing:'var(--ease-pop)'});
+  st.el.querySelector('.bin').animate([{scale:1},{scale:.82},{scale:1.18},{scale:1}], {duration:500, easing:'cubic-bezier(0.34,1.56,0.64,1)'});
   for (let k = 0; k < 10; k++) {
     const s = document.createElement('span'); s.className = 'spark';
     s.style.background = k % 3 ? 'var(--yellow)' : 'var(--blue)';
