@@ -41,6 +41,14 @@
   --rule:#ECECEC;        /* 노트 줄 */
   --sans:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --hand:'Caveat', cursive;
+  /* 움직임 곡선 (Emil Kowalski 기준값 + easeOutBack) */
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --ease-pop:cubic-bezier(0.34,1.56,0.64,1);
+  /* 오프셋 그림자 단계 (작게 · 보통 · 들어올림) */
+  --sh-s:3px 3px 0 var(--ink);
+  --sh-m:5px 5px 0 var(--ink);
+  --sh-l:8px 8px 0 var(--ink);
   /* 별 모양 (아이덴티티) */
   --star:polygon(50% 0,59% 15%,75% 7%,77% 25%,93% 25%,85% 41%,100% 50%,85% 59%,93% 75%,77% 75%,75% 93%,59% 85%,50% 100%,41% 85%,25% 93%,23% 75%,7% 75%,15% 59%,0 50%,15% 41%,7% 25%,23% 25%,25% 7%,41% 15%);
 }
@@ -62,7 +70,7 @@ img,video{display:block;max-width:100%}
 .lbl{font-family:var(--sans);text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:600}
 
 /* 손그림 선이 그려지는 효과 */
-.draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s cubic-bezier(.6,0,.2,1)}
+.draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease-in-out)}
 .draw.in path,.in .draw path{stroke-dashoffset:0}
 
 /* ---------- 커스텀 커서: 작은 별 ---------- */
@@ -81,91 +89,80 @@ nav{position:sticky;top:0;z-index:60;background:rgba(253,254,255,.92);backdrop-f
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 20px}
 .nav-l,.nav-r{display:flex;align-items:center;gap:6px}
 .logo{position:relative;width:44px;height:44px;display:grid;place-items:center;margin-right:10px;font-weight:900;font-size:1.05rem}
-.logo::before{content:"";position:absolute;inset:0;background:var(--yellow);clip-path:var(--star);animation:spin 14s linear infinite}
+.logo::before{content:"";position:absolute;inset:0;background:var(--yellow);clip-path:var(--star);transition:rotate .6s var(--ease-out)}
 .logo span{position:relative}
-.logo:hover::before{animation-duration:2s}
-.nav-l a.lbl{padding:9px 13px;display:flex;gap:7px;align-items:center;transition:background .2s, font-weight .2s}
-.nav-l a.lbl:hover,.nav-l a.lbl.on{background:var(--yellow);font-weight:800}
+@media (hover:hover){.logo:hover::before{rotate:72deg}}
+.nav-l a.lbl{padding:9px 13px;display:flex;gap:7px;align-items:center;transition:background .2s ease}
+.nav-l a.lbl.on{background:var(--yellow)}
+@media (hover:hover){.nav-l a.lbl:hover{background:var(--yellow)}}
 .soc{position:relative;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;transition:transform .25s;font-weight:900;font-size:.95rem;letter-spacing:-.02em}
 .soc svg{width:20px;height:20px}
-.soc:hover{transform:translateY(-3px) rotate(-8deg)}
+@media (hover:hover){.soc:hover{transform:translateY(-3px) rotate(-8deg)}}
 .soc{color:var(--ink)} .soc.y{background:var(--yellow)} .soc.b{background:var(--blue);color:#fff} .soc.w{background:#fff}
 .soc[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:50%;translate:-50% 0;background:var(--ink);color:#fff;
   font-size:.72rem;font-weight:600;letter-spacing:.02em;white-space:nowrap;padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s, translate .2s;rotate:0deg}
-.soc[data-tip]:hover::after{opacity:1;translate:-50% 4px}
-.nav-cta{margin-left:10px;border:2px solid var(--ink);padding:9px 16px;display:flex;gap:7px;align-items:center;transition:.2s}
-.nav-cta:hover{background:var(--ink);color:#fff}
+@media (hover:hover){.soc[data-tip]:hover::after{opacity:1;translate:-50% 4px}}
+.nav-cta{margin-left:10px;border:2px solid var(--ink);padding:9px 16px;display:flex;gap:7px;align-items:center;transition:background .2s ease,color .2s ease}
+@media (hover:hover){.nav-cta:hover{background:var(--ink);color:#fff}}
 
 /* ---------- 아이덴티티 별 스티커 (클릭·드래그 가능) ---------- */
 .burst{position:absolute;width:140px;height:140px;border:0;background:none;padding:0;z-index:4;touch-action:none;user-select:none;
   translate:var(--dx,0px) var(--dy,0px);cursor:grab}
 .burst:active{cursor:grabbing}
-.bin{position:absolute;inset:0;display:grid;place-items:center;opacity:0;animation:pop .7s 1.3s cubic-bezier(.3,1.7,.5,1) forwards}
+.bin{position:absolute;inset:0;display:grid;place-items:center;opacity:0;animation:pop .7s 1.3s var(--ease-pop) forwards}
 .bxw{position:absolute;inset:0;filter:drop-shadow(4px 4px 0 var(--ink));transition:filter .3s}
-.bx{position:absolute;inset:0;background:var(--yellow);clip-path:var(--star);rotate:var(--rot,0deg)}
+.bx{position:absolute;inset:0;background:var(--yellow);clip-path:var(--star)}
 .bt{position:relative;text-align:center;font-weight:800;font-size:.76rem;line-height:1.15;letter-spacing:.1em;text-transform:uppercase;rotate:-12deg;color:var(--ink);pointer-events:none}
-.bt b{display:block;font-weight:800} .bt i{display:block;font-style:normal;color:var(--blue)}
-.burst:hover .bxw{filter:drop-shadow(7px 7px 0 var(--ink))}
+.bt b{display:block;font-weight:800} .bt .sep{display:block;width:.9em;height:.9em;margin:.2em auto;background:var(--blue);clip-path:var(--star)}
+@media (hover:hover){.burst:hover .bxw{filter:drop-shadow(6px 6px 0 var(--ink))}}
 .spark{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;clip-path:var(--star);pointer-events:none;z-index:5}
 .b-hero{top:-92px;right:-132px}
 .hint{position:absolute;top:-62px;right:20px;letter-spacing:.01em;font:700 1.45rem var(--hand);color:var(--blue);rotate:8deg;white-space:nowrap;opacity:0;animation:fade .6s 2.2s forwards;pointer-events:none}
 .hint svg{position:absolute;right:-44px;top:4px;width:40px;height:34px;transform:scaleX(-1) rotate(-30deg)}
 
 /* ---------- 히어로 ---------- */
-.hero{position:relative;text-align:center;padding:100px 0 40px}
-.myname{font:700 1.6rem var(--hand);color:var(--ink-soft);position:relative;display:inline-block}
-.myname svg{position:absolute;left:50%;bottom:-4px;width:96px;height:12px;transform:translateX(-50%)}
-.hi{font-weight:800;font-size:clamp(3.4rem, 10.5vw, 9rem);line-height:1;letter-spacing:-.055em;margin-top:18px;position:relative;display:inline-block;text-wrap:nowrap}
-.hi .w{display:inline-block;opacity:0;transform:translateY(40px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards, wght 1.6s .2s cubic-bezier(.2,.8,.2,1) both}
+.hero{position:relative;text-align:center;padding:150px 0 70px}
+.hi-wrap{position:relative;display:inline-block}
+.hi{font-weight:800;font-size:clamp(3.4rem, 10.5vw, 9rem);line-height:1;letter-spacing:-.04em;position:relative;display:inline-block;text-wrap:nowrap}
+.hi .w{display:inline-block;opacity:0;transform:translateY(40px);animation:rise .9s var(--ease-out) forwards, wght 1.6s .2s var(--ease-out) both}
 .hi .w:nth-child(2){animation-delay:.1s,.3s}
-.hi .name{position:relative;font-family:var(--hand);font-weight:700;font-size:1.32em;letter-spacing:-.01em;color:var(--blue);line-height:.8;margin-left:.08em;animation:rise .9s .2s cubic-bezier(.2,.8,.2,1) forwards}
+.hi .name{position:relative;font-family:var(--hand);font-weight:700;font-size:1.32em;letter-spacing:-.01em;color:var(--blue);line-height:.8;margin-left:.08em;animation:rise .9s .2s var(--ease-out) forwards}
 .hi .name svg{position:absolute;left:-10%;top:4%;width:122%;height:104%;overflow:visible;z-index:-1}
 .hi .name svg path{transition-delay:.9s;transition-duration:1.2s}
 .pill{position:absolute;bottom:-26px;left:-30px;background:var(--blue);color:#fff;font:700 1.7rem var(--hand);padding:0 22px;border-radius:999px;letter-spacing:0;
-  rotate:-10deg;opacity:0;animation:pop .7s 1.45s cubic-bezier(.3,1.7,.5,1) forwards;z-index:2}
+  rotate:-10deg;opacity:0;animation:pop .7s 1.45s var(--ease-pop) forwards;z-index:2}
 
 .label{position:absolute;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;padding:7px 13px;border-radius:8px;
-  box-shadow:0 2px 0 rgba(23,23,23,.15);opacity:0;animation:pop .6s cubic-bezier(.3,1.7,.5,1) forwards}
+  box-shadow:0 2px 0 rgba(23,23,23,.15);opacity:0;animation:pop .6s var(--ease-pop) forwards}
 .label svg{position:absolute;width:44px;height:30px}
-.l1{background:var(--blue);color:#fff;top:150px;left:8%;rotate:-6deg;animation-delay:1.6s}
+.l1{background:var(--blue);color:#fff;top:118px;left:7%;rotate:-6deg;animation-delay:1.6s}
 .l1 svg{right:-46px;top:14px}
 .l2{background:var(--yellow);top:380px;right:7%;rotate:5deg;animation-delay:1.75s}
 .l2 svg{left:-48px;top:-20px}
 .l3{background:#fff;border:1.5px solid var(--ink);top:590px;left:9%;rotate:4deg;animation-delay:1.9s}
 
 .tagline{font-weight:700;font-size:clamp(1.45rem, 3.2vw, 2.25rem);line-height:1.3;letter-spacing:-.03em;margin-top:62px;opacity:0;animation:fade .8s .7s forwards}
-.tagline .st{display:inline-block;width:.8em;height:.8em;background:var(--blue);clip-path:var(--star);vertical-align:-.05em;margin-left:.1em;animation:spin 8s linear infinite}
 .sub{color:var(--ink-soft);margin-top:14px;font-size:1.05rem;opacity:0;animation:fade .8s .85s forwards}
 /* Contact me 버튼: 마우스가 들어온 지점부터 파랗게 차오르고, 버튼이 커서를 살짝 따라와요 */
 .cta{position:relative;display:inline-flex;align-items:center;gap:18px;margin-top:36px;padding:9px 9px 9px 30px;background:var(--yellow);color:var(--ink);
-  border:2px solid var(--ink);border-radius:999px;box-shadow:5px 5px 0 var(--ink);font-weight:800;font-size:1.15rem;letter-spacing:-.02em;
-  transition:transform .25s, box-shadow .25s, translate .35s cubic-bezier(.3,1.6,.5,1);opacity:0;animation:fade .8s 1s forwards;--mx:50%;--my:50%}
-.cta-fill{position:absolute;inset:0;border-radius:inherit;background:var(--blue);clip-path:circle(0% at var(--mx) var(--my));transition:clip-path .55s cubic-bezier(.2,.8,.2,1)}
+  border:2px solid var(--ink);border-radius:999px;box-shadow:var(--sh-m);font-weight:800;font-size:1.15rem;letter-spacing:-.02em;
+  transition:transform .25s, box-shadow .25s, translate .35s var(--ease-pop);opacity:0;animation:fade .8s 1s forwards;--mx:50%;--my:50%}
+.cta-fill{position:absolute;inset:0;border-radius:inherit;background:var(--blue);clip-path:circle(0% at var(--mx) var(--my));transition:clip-path .55s var(--ease-out)}
 .cta-t{position:relative;transition:color .3s}
 .cta-ic{position:relative;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:1.3rem;
-  transition:transform .45s cubic-bezier(.3,1.6,.5,1), background .3s, color .3s}
-.cta-ic i{font-style:normal;display:block;animation:nudge 2.8s ease-in-out infinite}
-.cta-star{position:absolute;top:-16px;right:-14px;width:34px;height:34px;filter:drop-shadow(2px 2px 0 var(--ink));transition:scale .4s cubic-bezier(.3,1.7,.5,1)}
-.cta-star::before{content:"";position:absolute;inset:0;background:var(--yellow);clip-path:var(--star);animation:spin 8s linear infinite}
-.cta:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
-.cta:hover .cta-fill{clip-path:circle(150% at var(--mx) var(--my))}
-.cta:hover .cta-t{color:#fff}
-.cta:hover .cta-ic{background:var(--yellow);color:var(--ink);transform:rotate(-45deg) scale(1.06)}
-.cta:hover .cta-ic i{animation:none}
-.cta:hover .cta-star{scale:1.35}
-.cta:hover .cta-star::before{animation-duration:1.2s}
-.cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-@keyframes nudge{0%,70%,100%{transform:none}78%{transform:translateX(5px)}86%{transform:none}93%{transform:translateX(5px)}}
-.goodstuff{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:70px;position:relative}
-.goodstuff svg.curl{position:absolute;right:calc(50% + 50px);top:-50px;width:140px;height:110px}
-.goodstuff .arr{animation:bob 1.8s ease-in-out infinite}
+  transition:transform .45s var(--ease-pop), background .3s, color .3s}
+.cta-ic i{font-style:normal;display:grid}
+@media (hover:hover){.cta:hover{transform:translate(-3px,-3px);box-shadow:var(--sh-l)}}
+@media (hover:hover){.cta:hover .cta-fill{clip-path:circle(150% at var(--mx) var(--my))}}
+@media (hover:hover){.cta:hover .cta-t{color:#fff}}
+@media (hover:hover){.cta:hover .cta-ic{background:var(--yellow);color:var(--ink);transform:rotate(-45deg) scale(1.06)}}
+.cta:active{transform:translate(2px,2px);box-shadow:var(--sh-s)}
 .divider{display:block;width:100%;height:40px;margin-top:30px}
 
 /* ---------- 섹션 공통 ---------- */
 section{padding:100px 0}
 .hand-label{font:700 1.7rem var(--hand);color:var(--blue);rotate:-4deg;display:inline-block}
-.box-title{display:inline-block;border:2px solid var(--ink);padding:5px 18px;font-weight:700;font-size:1.4rem;letter-spacing:-.02em;background:#fff;box-shadow:3px 3px 0 var(--ink)}
-.big-head{font-weight:900;text-transform:uppercase;font-size:clamp(2.5rem, 6.6vw, 5.2rem);line-height:.98;letter-spacing:-.045em}
+.big-head{font-weight:900;text-transform:uppercase;font-size:clamp(2.5rem, 6.6vw, 5.2rem);line-height:.98;letter-spacing:-.04em}
 .hl-tag{display:inline-block;background:var(--yellow);padding:0 .16em;rotate:-3deg;border-radius:6px}
 .hl-white{display:inline-block;background:#fff;padding:0 .16em;rotate:-3deg;border-radius:10px}
 
@@ -173,17 +170,17 @@ section{padding:100px 0}
 /* 제목 호버: 글자가 하나씩 통통 뛰어요 (화면에 처음 보일 때도 한 번) */
 .wd{display:inline-block;white-space:nowrap}
 .ch{display:inline-block;transition:color .3s}
-.hd-anim .ch{animation:hop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--d) * 30ms)}
-.hl-tag,.hl-white{transition:rotate .45s cubic-bezier(.3,1.7,.5,1), scale .45s cubic-bezier(.3,1.7,.5,1)}
-.hd:hover .hl-tag,.hd:hover .hl-white{rotate:2deg;scale:1.04}
+.hd-anim .ch{animation:hop .6s var(--ease-pop) both;animation-delay:calc(var(--d) * 30ms)}
+.hl-tag,.hl-white{transition:rotate .45s var(--ease-pop), scale .45s var(--ease-pop)}
+@media (hover:hover){.hd:hover .hl-tag,.hd:hover .hl-white{rotate:2deg;scale:1.04}}
 @keyframes hop{0%{transform:none}40%{transform:translateY(-.14em) rotate(-6deg);color:var(--hop, var(--blue))}100%{transform:none}}
 /* ---------- About ---------- */
 .about{position:relative;text-align:center;min-height:540px}
 .about .hand-label{position:absolute;left:0;top:-40px}
-.about-txt{font-size:clamp(1.05rem, 1.6vw, 1.18rem);line-height:2;max-width:540px;margin:34px auto 0;color:var(--ink)}
+.about-txt{font-size:clamp(1.05rem, 1.6vw, 1.18rem);line-height:2;max-width:540px;margin:0 auto;color:var(--ink)}
 .about-txt b{background:linear-gradient(transparent 58%, var(--yellow) 58%);font-weight:700}
-.polaroid{position:absolute;background:#fff;padding:12px 12px 40px;box-shadow:0 8px 24px rgba(23,23,23,.14);width:210px;transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
-.polaroid:hover{transform:rotate(0) scale(1.05)!important;z-index:3}
+.polaroid{position:absolute;background:#fff;padding:12px 12px 40px;box-shadow:0 8px 24px rgba(23,23,23,.14);width:210px;transition:transform .4s var(--ease-pop)}
+@media (hover:hover){.polaroid:hover{transform:rotate(0) scale(1.05)!important;z-index:3}}
 .polaroid .ph{aspect-ratio:4/5;background:var(--gray);display:grid;place-items:center;position:relative;overflow:hidden}
 .polaroid .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .polaroid .cap{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:700 1.3rem var(--hand)}
@@ -193,23 +190,24 @@ section{padding:100px 0}
 .p2{right:-10px;top:0;transform:rotate(5deg)} .p2 .tape{right:-10px;transform:rotate(35deg)}
 .p2 .ph{background:var(--gray)}
 .mark{position:relative;width:62%;aspect-ratio:1;display:grid;place-items:center;font-weight:900;font-size:2.6rem}
-.mark::before{content:"";position:absolute;inset:0;background:var(--yellow);clip-path:var(--star);animation:spin 16s linear infinite}
+.mark::before{content:"";position:absolute;inset:0;background:var(--yellow);clip-path:var(--star);rotate:-8deg}
 .mark span{position:relative}
 
 .tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:620px;margin:46px auto 0}
-.tool{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:-.01em;padding:10px 28px 10px 24px;transition:transform .3s cubic-bezier(.3,1.7,.5,1), font-weight .3s;
+.tool{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:-.01em;padding:10px 28px 10px 24px;transition:transform .3s var(--ease-pop);
   clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
-.tool:hover{transform:rotate(-4deg) scale(1.08);font-weight:900}
-.tool svg{width:28px;height:28px;flex:none;transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
-.tool:hover svg{transform:rotate(-12deg) scale(1.15)}
+@media (hover:hover){.tool:hover{transform:rotate(-4deg) scale(1.08)}}
+.tool svg{width:28px;height:28px;flex:none;transition:transform .45s var(--ease-pop)}
+@media (hover:hover){.tool:hover svg{transform:rotate(-12deg) scale(1.15)}}
 .tool.y{background:var(--yellow)} .tool.b{background:var(--blue);color:#fff} .tool.s{background:var(--gray)} .tool.n{background:var(--ink);color:#fff}
 
 /* ---------- Work: 폴더 탭 프로젝트 (스크롤하면 차곡차곡 쌓여요) ---------- */
+.count{font-weight:600;color:var(--ink-soft)}
 .work-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;margin-bottom:50px}
 .folders{position:relative}
 .folder{position:sticky;top:84px;margin-bottom:70px}
 .folder:last-child{margin-bottom:0}
-.tab{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 48px 0 20px;margin-left:calc(var(--i) * 170px);margin-bottom:-1px;
+.tab{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:42px;font-weight:700;font-size:.9rem;letter-spacing:-.01em;padding:0 48px 0 20px;margin-left:calc(var(--i) * 170px);margin-bottom:-1px;
   clip-path:polygon(0 0,80% 0,100% 100%,0 100%)}
 .fbody{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;padding:46px 46px 50px;min-height:440px;align-items:center}
 .f-navy .tab,.f-navy .fbody{background:var(--ink);color:#fff}
@@ -222,43 +220,42 @@ section{padding:100px 0}
 .fbody h3 small{display:block;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-top:10px}
 .fbody p{opacity:.88;max-width:390px}
 .ftags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
-.ftags span{border:1.5px solid currentColor;border-radius:999px;padding:3px 11px;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em}
-.view{display:inline-flex;gap:6px;margin-top:26px;border-bottom:1.5px solid currentColor;padding-bottom:2px;transition:gap .25s}
-.view:hover{gap:14px}
+.ftags span{border:1.5px solid currentColor;border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:600}
+.view{display:inline-flex;align-items:center;gap:6px;margin-top:26px;font-weight:700;border-bottom:1.5px solid currentColor;padding-bottom:2px;transition:gap .25s}
+@media (hover:hover){.view:hover{gap:14px}}
 .view.soon{border-bottom-style:dashed;opacity:.75}
-.view.soon:hover{gap:6px}
-.frame{position:relative;background:#fff;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:rotate(1.5deg);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
-.folder:hover .frame{transform:rotate(0) translateY(-6px)}
+@media (hover:hover){.view.soon:hover{gap:6px}}
+.frame{position:relative;background:#fff;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:rotate(1.5deg);transition:transform .5s var(--ease-pop)}
+@media (hover:hover){.folder:hover .frame{transform:rotate(0) translateY(-6px)}}
 .frame{display:block;color:var(--ink)}
 /* 사진 위 '바로가기' 배지: 마우스를 올리면 나타나고, 터치 기기에서는 항상 보여요 */
 .media::after{content:"";position:absolute;inset:0;background:rgba(23,23,23,.18);opacity:0;transition:opacity .3s;z-index:1}
 .peek{position:absolute;z-index:2;right:14px;bottom:14px;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);border-radius:999px;
-  padding:10px 16px;font-weight:800;box-shadow:3px 3px 0 var(--ink);opacity:0;translate:0 10px;transition:opacity .25s,translate .35s cubic-bezier(.3,1.5,.5,1)}
-.frame:hover .media::after{opacity:1}
-.frame:hover .peek{opacity:1;translate:0 0}
+  display:inline-flex;align-items:center;gap:6px;font-size:.9rem;padding:9px 15px;font-weight:700;box-shadow:var(--sh-s);opacity:0;translate:0 10px;transition:opacity .25s,translate .35s var(--ease-pop)}
+@media (hover:hover){.frame:hover .media::after{opacity:1}}
+@media (hover:hover){.frame:hover .peek{opacity:1;translate:0 0}}
 .frame:active{transform:rotate(0) translateY(-2px) scale(.99)}
-@media (hover:none){.peek{opacity:1;translate:0 0;padding:5px 10px;right:8px;bottom:8px;font-size:.6rem;border-width:1.5px;box-shadow:2px 2px 0 var(--ink)}}
+@media (hover:none){.peek{opacity:1;translate:0 0;padding:5px 10px;right:8px;bottom:8px;font-size:.6rem;border-width:1.5px;box-shadow:var(--sh-s)}}
 .frame .tape{top:-12px;left:-18px;transform:rotate(-30deg);background:rgba(255,255,255,.75);box-shadow:0 1px 2px rgba(0,0,0,.1);z-index:2}
 .frame .tape.r{left:auto;right:-18px;transform:rotate(30deg)}
 .media{position:relative;aspect-ratio:16/10;overflow:hidden;display:grid;place-items:center;border:1.5px solid var(--ink)}
 .media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.media img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.folder:hover .media img{transform:scale(1.04)}
+.media img{transition:transform .6s var(--ease-out)}
+@media (hover:hover){.folder:hover .media img{transform:scale(1.04)}}
 .media.contain{background:#E6E5FD}
 .media.contain img{object-fit:contain}
 
 /* Behance 버튼 */
 .more-cta{display:flex;align-items:center;gap:22px;max-width:780px;margin:90px auto 0;padding:16px;background:var(--blue);color:#fff;border:2px solid var(--ink);
-  border-radius:999px;box-shadow:6px 6px 0 var(--ink);transition:transform .25s, box-shadow .25s}
-.more-cta:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--ink)}
-.mc-badge{flex:none;width:66px;height:66px;border-radius:50%;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:1.45rem;letter-spacing:-.03em;transition:rotate .5s cubic-bezier(.3,1.7,.5,1)}
-.more-cta:hover .mc-badge{rotate:-14deg}
+  border-radius:999px;box-shadow:var(--sh-m);transition:transform .25s, box-shadow .25s}
+@media (hover:hover){.more-cta:hover{transform:translate(-3px,-3px);box-shadow:var(--sh-l)}}
+.mc-badge{flex:none;width:66px;height:66px;border-radius:50%;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:1.45rem;letter-spacing:-.03em;transition:rotate .5s var(--ease-pop)}
+@media (hover:hover){.more-cta:hover .mc-badge{rotate:-14deg}}
 .mc-txt{display:flex;flex-direction:column;line-height:1.1}
 .mc-txt small{font-size:.9rem;font-weight:500;opacity:.9;margin-bottom:6px}
-.mc-txt strong{font-weight:800;font-size:clamp(1.5rem, 3.4vw, 2.3rem);letter-spacing:-.04em;transition:font-weight .3s}
-.more-cta:hover .mc-txt strong{font-weight:900}
+.mc-txt strong{font-weight:800;font-size:clamp(1.5rem, 3.4vw, 2.3rem);letter-spacing:-.04em}
 .mc-arrow{flex:none;margin-left:auto;width:66px;height:66px;border-radius:50%;background:var(--ink);display:grid;place-items:center;font-size:1.6rem;transition:transform .35s, background .3s, color .3s}
-.more-cta:hover .mc-arrow{transform:rotate(-45deg);background:var(--yellow);color:var(--ink)}
+@media (hover:hover){.more-cta:hover .mc-arrow{transform:rotate(-45deg);background:var(--yellow);color:var(--ink)}}
 
 /* ---------- Playground (파란 섹션) ---------- */
 .sky{background:var(--blue);color:#fff;border-block:2px solid var(--ink);position:relative;overflow:hidden;--hop:var(--yellow)}
@@ -268,40 +265,43 @@ section{padding:100px 0}
 .play-intro{max-width:560px;margin-top:22px;font-size:1.05rem}
 .play-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:50px}
 .pcard{border:2px solid #fff;color:#fff;border-radius:18px;padding:28px 28px 24px;display:flex;flex-direction:column;min-height:300px;position:relative;transition:transform .3s, background .3s, box-shadow .3s}
-.pcard:hover{background:#fff;color:var(--ink);border-color:var(--ink);transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--ink)}
+@media (hover:hover){.pcard:hover{background:#fff;color:var(--ink);border-color:var(--ink);transform:translate(-4px,-4px);box-shadow:var(--sh-m)}}
 .pcard h3{font-weight:800;font-size:1.6rem;line-height:1.2;letter-spacing:-.03em}
 .pcard .handle{font-size:.78rem;font-weight:600;letter-spacing:.06em;margin-bottom:10px;display:block}
 .pcard p{margin-top:8px;opacity:.85;max-width:290px}
 .pcard svg.doodle{width:120px;height:110px;position:absolute;right:26px;bottom:22px}
-.pcard .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;background:var(--yellow);color:var(--ink);padding:9px 15px;border-radius:999px;align-self:flex-start}
-.pcard:hover .doodle{animation:wob 1s ease-in-out}
+.pcard .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:.9rem;font-weight:700;background:var(--yellow);color:var(--ink);padding:9px 15px;border-radius:999px;align-self:flex-start}
+@media (hover:hover){.pcard:hover .doodle{animation:wob 1s ease-in-out}}
 
 /* ---------- Contact ---------- */
 .contact{text-align:center;position:relative}
-.contact h2{font-weight:800;font-size:clamp(2.8rem, 7.6vw, 6.2rem);line-height:1.02;letter-spacing:-.055em;position:relative;display:inline-block}
+.c-wrap{position:relative;display:inline-block}
+.contact h2{font-weight:800;font-size:clamp(2.8rem, 7.6vw, 6.2rem);line-height:1.02;letter-spacing:-.04em;position:relative;display:inline-block}
 .contact h2 em{font-family:var(--hand);font-style:normal;font-weight:700;font-size:1.3em;letter-spacing:-.01em;color:var(--blue);line-height:.8}
-.contact .sayhi{position:absolute;top:-26px;left:-34px;background:var(--yellow);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;padding:4px 14px;rotate:-8deg;border-radius:6px}
+.contact .sayhi{position:absolute;z-index:2;top:-26px;left:-34px;background:var(--yellow);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;padding:4px 14px;rotate:-8deg;border-radius:6px}
 .b-contact{right:-140px;bottom:-30px;width:118px;height:118px}
 .b-contact .bin{animation:none;opacity:1}
 .b-contact .bt{font-size:.64rem}
 .mailbox{margin-top:56px;display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;position:relative}
 .mail{font-weight:600;font-size:clamp(1.05rem,2.6vw,1.6rem);letter-spacing:-.01em;border-bottom:2px solid var(--ink);padding-bottom:4px;word-break:break-all;transition:color .2s}
-.mail:hover{color:var(--blue)}
-.copy{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;background:var(--yellow);border:2px solid var(--ink);padding:7px 13px;border-radius:999px;transition:transform .2s}
-.copy:hover{transform:rotate(-6deg)}
+@media (hover:hover){.mail:hover{color:var(--blue)}}
+.copy{font-size:.9rem;font-weight:700;background:var(--yellow);border:2px solid var(--ink);padding:7px 13px;border-radius:999px;transition:transform .2s}
+@media (hover:hover){.copy:hover{transform:rotate(-6deg)}}
 .mailbox svg{position:absolute;left:-120px;top:-40px;width:100px;height:70px}
 .socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.socials a{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;border:2px solid var(--ink);padding:10px 16px;background:#fff;transition:.2s}
-.socials a:hover{background:var(--ink);color:#fff}
+.socials a{display:inline-flex;align-items:center;gap:6px;font-size:.95rem;font-weight:700;border:2px solid var(--ink);padding:10px 16px;background:#fff;transition:background .2s ease,color .2s ease}
+@media (hover:hover){.socials a:hover{background:var(--ink);color:#fff}}
 
+footer{font-size:.9rem;font-weight:600;color:var(--ink-soft)}
+.totop{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
 footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--paper)}
 
 .toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,140%);opacity:0;visibility:hidden;background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;
-  font-size:.92rem;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s;z-index:100}
+  font-size:.92rem;transition:transform .35s var(--ease-pop),opacity .3s;z-index:100}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 
 /* ---------- 스크롤 등장 ---------- */
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease-out), transform .6s var(--ease-out)}
 .reveal.in{opacity:1;transform:none}
 
 @keyframes rise{to{opacity:1;transform:none}}
@@ -312,6 +312,11 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 6px}}
 @keyframes wob{0%,100%{rotate:0deg}25%{rotate:-10deg}75%{rotate:10deg}}
 
+/* ---------- 아이콘 (한 가지 선 굵기로 통일) ---------- */
+.ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cta-ic .ic{width:22px;height:22px;stroke-width:2.2}
+.mc-arrow .ic{width:28px;height:28px;stroke-width:2.2}
+.mmenu .ic{width:20px;height:20px}
 /* ---------- 키보드 포커스 표시 ---------- */
 :focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 .sky :focus-visible,.f-blue :focus-visible,.f-navy :focus-visible,.soc.b:focus-visible{outline-color:var(--yellow)}
@@ -334,6 +339,12 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
 .menu-btn[aria-expanded="true"] i::after{transform:translateY(-6px) rotate(-45deg)}
 .mmenu{display:none}
 
+/* ---------- 누르는 느낌 ---------- */
+.copy,.socials a,.soc,.more-cta,.menu-btn,.pcard .go,.nav-cta,.burst,.view,.totop{transition-property:transform,box-shadow,background,color,gap,scale;transition-duration:.16s;transition-timing-function:var(--ease-out)}
+.copy:active,.socials a:active,.soc:active,.menu-btn:active,.pcard:active .go,.nav-cta:active,.view:active,.totop:active{scale:.96}
+.more-cta:active{transform:translate(2px,2px);box-shadow:var(--sh-s)}
+/* ---------- 브라우저 기본값 대신 팔레트 ---------- */
+::selection{background:var(--yellow);color:var(--ink)}
 /* ---------- 반응형 ---------- */
 @media (max-width:1000px){
   .about{min-height:0}
@@ -349,14 +360,14 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
   .nav-r{gap:4px}
   .menu-btn{display:grid}
   .mmenu{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:2px solid var(--ink);padding:8px 14px 16px;
-    clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
-  .mmenu.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .35s cubic-bezier(.2,.8,.2,1)}
+    clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .35s var(--ease-out),visibility 0s .35s}
+  .mmenu.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .35s var(--ease-out)}
   .mmenu a{display:flex;align-items:center;justify-content:space-between;padding:14px 6px;border-bottom:1.5px solid var(--rule);font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
-  .mmenu a:last-child{border-bottom:0;margin-top:10px;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:12px 20px;font-size:1.15rem;box-shadow:4px 4px 0 var(--ink)}
+  .mmenu a:last-child{border-bottom:0;margin-top:10px;background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:12px 20px;font-size:1.15rem;box-shadow:var(--sh-s)}
   .mmenu a span{font-family:var(--hand);font-weight:700;color:var(--blue);font-size:1.2rem}
   .soc[data-tip]::after{display:none}
   .nav-cta{display:none}
-  .hero{padding-top:110px}
+  .hero{padding:120px 0 20px}
   .b-hero{right:-18px;top:-100px;width:100px;height:100px}
   .b-hero .bt{font-size:.56rem}
   .hint{right:auto;left:-6px;top:-70px;font-size:1.25rem;rotate:-6deg}
@@ -366,7 +377,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
   .tab{margin-left:calc(var(--i) * 30px);padding:0 40px 0 16px}
   .fbody{grid-template-columns:1fr;padding:30px 24px 34px;gap:30px;min-height:0}
   .play-grid{grid-template-columns:1fr}
-  .sky .squig,.mailbox svg,.goodstuff svg.curl{display:none}
+  .sky .squig,.mailbox svg{display:none}
   .b-contact{right:-14px;bottom:-90px;width:90px;height:90px}
   .b-contact .bt{font-size:.5rem}
   .contact .sayhi{left:0}
@@ -377,10 +388,18 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
   .mc-txt strong{font-size:1.3rem}
   section{padding:80px 0}
 }
+/* 움직임 줄이기: 위치·회전은 빼고, 부드러운 페이드만 남겨요 */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .reveal{opacity:1;transform:none}
-  .draw path{stroke-dashoffset:0}
+  html{scroll-behavior:auto}
+  .reveal{transform:none;transition:opacity .4s ease}
+  .hi .w,.hi .name{transform:none;animation:fade .5s forwards}
+  .bin,.pill,.label{scale:1;animation:fade .4s forwards}
+  .tagline,.sub,.cta,.hint{animation-duration:.4s;animation-delay:0s}
+  .cursor,.logo::before{animation:none;transition:none}
+  .hd-anim .ch{animation:none}
+  .draw path{stroke-dashoffset:0;transition:none}
+  .cta,.more-cta,.pcard,.tool,.soc,.polaroid,.frame,.media img,.hl-tag,.hl-white{transition-property:background,color,box-shadow,opacity}
+  .cta-fill{transition:none}
 }
 </style>
 </head>
@@ -415,9 +434,9 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
   <div class="mmenu" id="mmenu">
     <a href="#top">Home <span>hi!</span></a>
     <a href="#about">About <span>it's me</span></a>
-    <a href="#work">Work <span>05 projects</span></a>
+    <a href="#work">Work <span>5 projects</span></a>
     <a href="#playground">Playground <span>for fun</span></a>
-    <a href="#contact">Contact me →</a>
+    <a href="#contact">Contact me <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></a>
   </div>
 </nav>
 
@@ -432,35 +451,28 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
   <span class="label l3">draws for fun</span>
 
   <div class="wrap">
-    <span class="myname">my name is
-      <svg class="draw in" viewBox="0 0 90 12" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M2 8 C20 2 40 11 60 5 S82 6 88 4" stroke="#3670FF" stroke-width="2" stroke-linecap="round"/></svg>
-    </span>
-    <br>
+    <div class="hi-wrap">
     <h1 class="hi">
       <span class="w">Hi,</span> <span class="w">I'm</span>
       <span class="name">Hyun.
         <svg class="draw in" viewBox="0 0 300 140" fill="none" preserveAspectRatio="none"><path pathLength="1" d="M60 18 C150 -4 285 10 292 62 C298 112 170 136 80 126 C16 118 -4 82 14 52 C30 26 90 10 160 12" stroke="#F9D601" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
       </span>
+    </h1>
       <!-- 아이덴티티 별: 클릭하면 문구가 바뀌고, 드래그해서 옮길 수 있어요 -->
       <button class="burst b-hero" type="button" data-drag aria-label="Hyun 아이덴티티 별 스티커: 클릭하면 문구가 바뀌어요"
         data-msgs="Motion|Designer;Makes it|Move;Say|Hi!;Hyun|2026">
-        <span class="bin"><span class="bxw"><span class="bx"></span></span><span class="bt"><b>Motion</b><i>✦</i><b>Designer</b></span></span>
+        <span class="bin"><span class="bxw"><span class="bx"></span></span><span class="bt"><b>Motion</b><i class="sep"></i><b>Designer</b></span></span>
       </button>
-      <span class="hint">click &amp; drag me!
+      <span class="hint" aria-hidden="true">click &amp; drag me!
         <svg viewBox="0 0 40 34" fill="none"><path d="M30 4 C14 6 6 14 8 30 M8 30 L3 23 M8 30 L14 25" stroke="#3670FF" stroke-width="2" stroke-linecap="round"/></svg>
       </span>
       <span class="pill">Yu Hyunji</span>
-    </h1>
-
-    <p class="tagline">I design motion that makes<br>people smile and remember <span class="st" aria-hidden="true"></span></p>
-    <p class="sub">움직임으로 이야기를 그리는 모션 디자이너, Hyun이에요.</p>
-    <a href="#contact" class="cta"><span class="cta-fill"></span><span class="cta-t">Contact me</span><span class="cta-ic"><i>→</i></span><span class="cta-star" aria-hidden="true"></span></a>
-
-    <div class="goodstuff">
-      <svg class="curl draw in" viewBox="0 0 140 110" fill="none"><path pathLength="1" d="M8 10 C4 60 30 96 70 88 C104 82 100 46 78 50 C58 54 70 94 128 96 M128 96 L118 88 M128 96 L118 104" stroke="#171717" stroke-width="1.8" stroke-linecap="round" style="transition-delay:1.8s"/></svg>
-      <span class="lbl">The good stuff</span>
-      <span class="arr">↓</span>
     </div>
+
+    <p class="tagline">I design motion that makes<br>people smile and remember</p>
+    <p class="sub">움직임으로 이야기를 그리는 모션 디자이너, Hyun이에요.</p>
+    <a href="#contact" class="cta"><span class="cta-fill"></span><span class="cta-t">Contact me</span><span class="cta-ic"><i><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></i></span></a>
+
   </div>
   <svg class="divider" viewBox="0 0 1200 40" preserveAspectRatio="none" fill="none"><path d="M0 30 Q600 -10 1200 30" stroke="#DADADA" stroke-width="1.5"/></svg>
 </header>
@@ -469,7 +481,6 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
 <section id="about">
   <div class="wrap about reveal">
     <span class="hand-label">about me!</span>
-    <span class="box-title">what's up</span>
 
     <p class="about-txt">
       안녕하세요, <b>Hyun</b>이라는 이름으로 작업하는 디자이너 유현지예요.
@@ -517,86 +528,86 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
         <span class="hand-label">selected works</span>
         <h2 class="big-head">Things I've<br><span class="hl-tag">moved</span></h2>
       </div>
-      <span class="lbl">( 05 projects · 2026 )</span>
+      <span class="count">5 projects · 2026</span>
     </div>
 
     <div class="folders">
       <article class="folder f-yellow" style="--i:0" data-video="">
-        <span class="tab lbl">✦ Project 01</span>
+        <span class="tab">Hankook Tea</span>
         <div class="fbody">
           <div>
             <span class="date lbl">2026 · Motion Graphics</span>
             <h3>한국제다 리브랜딩<small>인포그래픽 비디오</small></h3>
             <p>국내 70년 전통차 브랜드 '한국제다'의 이야기를 담은 인포메이션 영상 디자인 프로젝트예요.</p>
             <div class="ftags"><span>After Effects</span><span>Figma</span><span>Illustrator</span><span>Photoshop</span></div>
-            <a class="view lbl" href="https://www.behance.net/gallery/260229347/Hankook_Tea-motion-graphic-video" target="_blank" rel="noopener">View project ↗</a>
+            <a class="view" href="https://www.behance.net/gallery/260229347/Hankook_Tea-motion-graphic-video" target="_blank" rel="noopener">View project <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
           </div>
           <a class="frame" href="https://www.behance.net/gallery/260229347/Hankook_Tea-motion-graphic-video" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
-            <div class="media"><img src="assets/hankook-tea.jpg" alt="한국제다 인포그래픽 비디오 썸네일: 찻잎을 따는 손 일러스트" loading="lazy"><span class="peek lbl">View project ↗</span></div>
+            <div class="media"><img src="assets/hankook-tea.jpg" alt="한국제다 인포그래픽 비디오 썸네일: 찻잎을 따는 손 일러스트" loading="lazy"><span class="peek">View project <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></div>
           </a>
         </div>
       </article>
 
       <article class="folder f-blue" style="--i:1" data-video="">
-        <span class="tab lbl">✦ Project 02</span>
+        <span class="tab">Journalist's Room</span>
         <div class="fbody">
           <div>
             <span class="date lbl">2026 · 3D Motion Graphics</span>
             <h3>소년기자의 방</h3>
             <p>언리얼 엔진으로 구현한 소년기자의 방. 공간의 분위기를 따라가는 인테리어 시네마틱 영상이에요.</p>
             <div class="ftags"><span>Unreal Engine</span><span>After Effects</span><span>Pixabay</span></div>
-            <a class="view lbl" href="https://www.behance.net/gallery/260229723/Journalists-room" target="_blank" rel="noopener">View project ↗</a>
+            <a class="view" href="https://www.behance.net/gallery/260229723/Journalists-room" target="_blank" rel="noopener">View project <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
           </div>
           <a class="frame" href="https://www.behance.net/gallery/260229723/Journalists-room" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
-            <div class="media"><img src="assets/journalists-room.jpg" alt="소년기자의 방 시네마틱 장면: 햇살이 드는 책상과 타자기" loading="lazy"><span class="peek lbl">View project ↗</span></div>
+            <div class="media"><img src="assets/journalists-room.jpg" alt="소년기자의 방 시네마틱 장면: 햇살이 드는 책상과 타자기" loading="lazy"><span class="peek">View project <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></div>
           </a>
         </div>
       </article>
 
       <article class="folder f-navy" style="--i:2" data-video="">
-        <span class="tab lbl">✦ Project 03</span>
+        <span class="tab">Spicat</span>
         <div class="fbody">
           <div>
             <span class="date lbl">2026 · Card Content Design</span>
             <h3>스피캣 카드 콘텐츠 디자인</h3>
             <p>기록, 정리, 가계부까지. AI 음성인식 라이프스타일 앱 '스피캣'의 카드 콘텐츠를 디자인했어요.</p>
             <div class="ftags"><span>Photoshop</span><span>ChatGPT</span></div>
-            <a class="view lbl" href="https://www.behance.net/gallery/255158095/_" target="_blank" rel="noopener">View project ↗</a>
+            <a class="view" href="https://www.behance.net/gallery/255158095/_" target="_blank" rel="noopener">View project <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
           </div>
           <a class="frame" href="https://www.behance.net/gallery/255158095/_" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
-            <div class="media contain"><img src="assets/spicat.jpg" alt="스피캣 카드 콘텐츠 디자인 썸네일" loading="lazy"><span class="peek lbl">View project ↗</span></div>
+            <div class="media contain"><img src="assets/spicat.jpg" alt="스피캣 카드 콘텐츠 디자인 썸네일" loading="lazy"><span class="peek">View project <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></div>
           </a>
         </div>
       </article>
 
       <article class="folder f-gray" style="--i:3" data-video="">
-        <span class="tab lbl">✦ Project 04</span>
+        <span class="tab">K-Tteukkeun</span>
         <div class="fbody">
           <div>
             <span class="date lbl">2026 · Web · Motion · Branding</span>
             <h3>K-뜨끈 유형 테스트</h3>
             <p>한국의 '뚝배기'와 스페인의 '소브레메사' 문화가 만난 로컬라이제이션 브랜딩 프로젝트예요. 웹, 모션, 캐릭터와 굿즈까지 브랜드 전체를 디자인했어요.</p>
             <div class="ftags"><span>Claude Code</span><span>Netlify</span><span>Illustrator</span><span>After Effects</span><span>GitHub</span></div>
-            <a class="view lbl" href="https://tteukken.netlify.app/#/" target="_blank" rel="noopener">Visit site ↗</a>
+            <a class="view" href="https://tteukken.netlify.app/#/" target="_blank" rel="noopener">Visit site <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
           </div>
           <a class="frame" href="https://tteukken.netlify.app/#/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
-            <div class="media"><img src="assets/tteukkeun.jpg" alt="뜨끈 유형 테스트 첫 화면: 뚝배기 속 캐릭터 일러스트와 오늘의 매움지수 질문" loading="lazy"><span class="peek lbl">Visit site ↗</span></div>
+            <div class="media"><img src="assets/tteukkeun.jpg" alt="뜨끈 유형 테스트 첫 화면: 뚝배기 속 캐릭터 일러스트와 오늘의 매움지수 질문" loading="lazy"><span class="peek">Visit site <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></div>
           </a>
         </div>
       </article>
 
       <article class="folder f-navy" style="--i:4" data-video="">
-        <span class="tab lbl">✦ Project 05</span>
+        <span class="tab">This website</span>
         <div class="fbody">
           <div>
             <span class="date lbl">2026 · Web Design &amp; Development</span>
             <h3>Hyun 포트폴리오 웹사이트<small>Built with Claude Code</small></h3>
             <p>레퍼런스 수집부터 디자인, 코딩, 배포까지 Claude Code와 함께 직접 기획하고 만든 포트폴리오 사이트예요. 지금 보고 계신 바로 이 사이트랍니다!</p>
             <div class="ftags"><span>Claude Code</span><span>HTML/CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
-            <a class="view lbl" href="https://github.com/yuhongik-del/portfolio" target="_blank" rel="noopener">View code on GitHub ↗</a>
+            <a class="view" href="https://github.com/yuhongik-del/portfolio" target="_blank" rel="noopener">View code on GitHub <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
           </div>
           <a class="frame" href="https://github.com/yuhongik-del/portfolio" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
-            <div class="media"><img src="assets/portfolio-site.jpg" alt="Hyun 포트폴리오 웹사이트 첫 화면" loading="lazy"><span class="peek lbl">View code on GitHub ↗</span></div>
+            <div class="media"><img src="assets/portfolio-site.jpg" alt="Hyun 포트폴리오 웹사이트 첫 화면" loading="lazy"><span class="peek">View code on GitHub <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></div>
           </a>
         </div>
       </article>
@@ -605,7 +616,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
     <a class="more-cta reveal" href="https://www.behance.net/ddbetruth" target="_blank" rel="noopener">
       <span class="mc-badge">Bē</span>
       <span class="mc-txt"><small>더 많은 작업이 궁금하다면</small><strong>More on Behance</strong></span>
-      <span class="mc-arrow">→</span>
+      <span class="mc-arrow"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></span>
     </a>
   </div>
 </section>
@@ -628,7 +639,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
           <path d="M20 90 L30 62 L84 8 L102 26 L48 80 Z"/><path d="M30 62 L48 80"/><path d="M74 18 L92 36"/><path d="M20 90 L36 86"/>
           <path d="M60 98 C70 92 80 102 92 96 S108 92 114 98"/>
         </svg>
-        <span class="go">Visit ↗</span>
+        <span class="go">Visit <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
       </a>
       <a class="pcard reveal" href="https://www.instagram.com/hyun__ddds/" target="_blank" rel="noopener">
         <span class="handle">@hyun__ddds</span>
@@ -638,7 +649,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
           <rect x="10" y="26" width="84" height="62" rx="8"/><path d="M94 46 L114 34 L114 80 L94 68"/>
           <path d="M44 44 L64 57 L44 70 Z"/><circle cx="26" cy="14" r="8"/><circle cx="52" cy="14" r="8"/>
         </svg>
-        <span class="go">Visit ↗</span>
+        <span class="go">Visit <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
       </a>
     </div>
   </div>
@@ -647,32 +658,32 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
 <!-- ================= Contact ================= -->
 <section id="contact">
   <div class="wrap contact reveal">
-    <h2><span class="sayhi">say hi!</span>Let's make<br>something <em>move.</em>
+    <div class="c-wrap"><span class="sayhi" aria-hidden="true">say hi!</span>
+    <h2>Let's make<br>something <em>move.</em></h2>
       <button class="burst b-contact" type="button" aria-label="별 스티커: 클릭하면 문구가 바뀌어요" data-msgs="Open to|New work;Let's|Talk;Say|Hi!">
-        <span class="bin"><span class="bxw"><span class="bx"></span></span><span class="bt"><b>Open to</b><i>✦</i><b>New work</b></span></span>
+        <span class="bin"><span class="bxw"><span class="bx"></span></span><span class="bt"><b>Open to</b><i class="sep"></i><b>New work</b></span></span>
       </button>
-    </h2>
-    <br>
+    </div>
     <div class="mailbox">
       <svg class="draw" viewBox="0 0 100 70" fill="none"><path pathLength="1" d="M4 8 C30 2 70 10 88 54 M88 54 L78 50 M88 54 L92 43" stroke="#3670FF" stroke-width="2" stroke-linecap="round"/></svg>
       <a class="mail" href="mailto:yuhongik@g.hongik.ac.kr">yuhongik@g.hongik.ac.kr</a>
-      <button class="copy" id="copy">Copy</button>
+      <button class="copy" id="copy" type="button" aria-label="이메일 주소 복사">Copy</button>
     </div>
     <div class="socials">
-      <a href="https://www.behance.net/ddbetruth" target="_blank" rel="noopener">Behance ↗</a>
-      <a href="https://www.instagram.com/hyun__ddds/" target="_blank" rel="noopener">Instagram · Work ↗</a>
-      <a href="https://www.instagram.com/dd__h58/" target="_blank" rel="noopener">Instagram · Drawing ↗</a>
+      <a href="https://www.behance.net/ddbetruth" target="_blank" rel="noopener">Behance <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+      <a href="https://www.instagram.com/hyun__ddds/" target="_blank" rel="noopener">Instagram · Work <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
+      <a href="https://www.instagram.com/dd__h58/" target="_blank" rel="noopener">Instagram · Drawing <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
     </div>
   </div>
 </section>
 
 <footer>
-  <span class="lbl">© 2026 Yu Hyunji (Hyun)</span>
-  <a href="#top" class="lbl">Back to top ↑</a>
+  <span>© 2026 Yu Hyunji (Hyun)</span>
+  <a href="#top" class="totop">Back to top <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5v-11M3.5 7L8 2.5 12.5 7"/></svg></a>
 </footer>
 </div>
 
-<div class="toast" id="toast">이메일 주소를 복사했어요 ✦</div>
+<div class="toast" id="toast" role="status" aria-live="polite">이메일 주소를 복사했어요</div>
 
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -688,7 +699,7 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
     cur.style.opacity = 1; dot.style.opacity = 1;
   });
   document.addEventListener('mouseleave', () => { cur.style.opacity = 0; dot.style.opacity = 0; });
-  (function loop(){ cx += (x-cx)*.35; cy += (y-cy)*.35; cur.style.left = cx+'px'; cur.style.top = cy+'px'; requestAnimationFrame(loop); })();
+  (function loop(){ cx += (x-cx)*.35; cy += (y-cy)*.35; cur.style.translate = `calc(${cx}px - 50%) calc(${cy}px - 50%)`; requestAnimationFrame(loop); })();
   document.querySelectorAll('a, button, .tool').forEach(el => {
     el.addEventListener('mouseenter', () => { cur.classList.add('big'); dot.classList.add('big'); });
     el.addEventListener('mouseleave', () => { cur.classList.remove('big'); dot.classList.remove('big'); });
@@ -709,7 +720,7 @@ document.querySelectorAll('.reveal, .draw:not(.in)').forEach(el => io.observe(el
 let scrollVel = 0, lastY = scrollY;
 addEventListener('scroll', () => { scrollVel = Math.min(Math.abs(scrollY - lastY), 80); lastY = scrollY; }, {passive:true});
 const bursts = [...document.querySelectorAll('.burst')].map(el => {
-  const st = {el, rot:Math.random()*360, hover:0, msgs:el.dataset.msgs.split(';').map(m => m.split('|')), i:0};
+  const st = {el, bx:el.querySelector('.bx'), vis:true, rot:Math.random()*360, hover:0, msgs:el.dataset.msgs.split(';').map(m => m.split('|')), i:0};
   el.addEventListener('mouseenter', () => st.hover = 1);
   el.addEventListener('mouseleave', () => st.hover = 0);
 
@@ -728,22 +739,23 @@ const bursts = [...document.querySelectorAll('.burst')].map(el => {
   });
   el.addEventListener('pointerup', () => { if (down && !moved) poke(st); down = null; });
   el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke(st); } });
+  new IntersectionObserver(es => { st.vis = es[0].isIntersecting; }).observe(el);
   return st;
 });
 function poke(st){
   st.i = (st.i + 1) % st.msgs.length;
   const [a, b] = st.msgs[st.i];
-  st.el.querySelector('.bt').innerHTML = `<b>${a}</b><i>✦</i><b>${b}</b>`;
-  st.rot += 120;
+  st.el.querySelector('.bt').innerHTML = `<b>${a}</b><i class="sep"></i><b>${b}</b>`;
+  st.rot += 120; st.bx.style.rotate = st.rot + 'deg';
   if (reduce) return;
-  st.el.querySelector('.bin').animate([{scale:1},{scale:.82},{scale:1.18},{scale:1}], {duration:500, easing:'cubic-bezier(.3,1.6,.5,1)'});
+  st.el.querySelector('.bin').animate([{scale:1},{scale:.82},{scale:1.18},{scale:1}], {duration:500, easing:'var(--ease-pop)'});
   for (let k = 0; k < 10; k++) {
     const s = document.createElement('span'); s.className = 'spark';
     s.style.background = k % 3 ? 'var(--yellow)' : 'var(--blue)';
     st.el.appendChild(s);
     const ang = (k / 10) * Math.PI * 2 + Math.random() * .4, dist = 80 + Math.random() * 50, sz = .5 + Math.random() * .8;
     s.animate([
-      {transform:'translate(0,0) scale(0) rotate(0deg)', opacity:1},
+      {transform:'translate(0,0) scale(.4) rotate(0deg)', opacity:0},
       {transform:`translate(${Math.cos(ang)*dist}px, ${Math.sin(ang)*dist}px) scale(${sz}) rotate(180deg)`, opacity:1, offset:.7},
       {transform:`translate(${Math.cos(ang)*dist*1.15}px, ${Math.sin(ang)*dist*1.15+20}px) scale(0) rotate(240deg)`, opacity:0}
     ], {duration:900, easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish = () => s.remove();
@@ -751,9 +763,10 @@ function poke(st){
 }
 (function spinLoop(){
   scrollVel *= .9;
-  bursts.forEach(b => {
-    b.rot += reduce ? 0 : .12 + b.hover * 1.1 + scrollVel * .08;
-    b.el.style.setProperty('--rot', b.rot + 'deg');
+  if (!document.hidden) bursts.forEach(b => {
+    if (!b.vis || reduce) return;
+    b.rot += .12 + b.hover * 1.1 + scrollVel * .08;
+    b.bx.style.rotate = b.rot + 'deg';
   });
   requestAnimationFrame(spinLoop);
 })();
@@ -771,10 +784,15 @@ document.querySelectorAll('.folder').forEach(f => {
 
 /* 모바일 메뉴 */
 const mBtn = document.querySelector('.menu-btn'), mMenu = document.getElementById('mmenu');
-const setMenu = open => { mBtn.setAttribute('aria-expanded', open); mBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); mMenu.classList.toggle('open', open); };
+const setMenu = (open, focusBtn) => {
+  if (open === (mBtn.getAttribute('aria-expanded') === 'true')) return;
+  mBtn.setAttribute('aria-expanded', open); mBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); mMenu.classList.toggle('open', open);
+  if (open) setTimeout(() => mMenu.querySelector('a').focus({preventScroll:true}), 60); else if (focusBtn) mBtn.focus();
+};
+matchMedia('(min-width:821px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 mBtn.addEventListener('click', () => setMenu(mBtn.getAttribute('aria-expanded') !== 'true'));
 mMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false, true); });
 
 /* 내비게이션 현재 위치 표시 */
 const links = [...document.querySelectorAll('.nav-l a.lbl')];
@@ -832,8 +850,11 @@ document.querySelectorAll('.cta').forEach(b => {
 
 /* 이메일 복사 */
 document.getElementById('copy').addEventListener('click', () => {
-  navigator.clipboard?.writeText('yuhongik@g.hongik.ac.kr');
-  const t = document.getElementById('toast'); t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800);
+  const t = document.getElementById('toast');
+  const show = msg => { t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); };
+  const p = navigator.clipboard ? navigator.clipboard.writeText('yuhongik@g.hongik.ac.kr') : Promise.reject();
+  p.then(() => show('이메일 주소를 복사했어요'))
+   .catch(() => { show('복사가 안 됐어요. 주소를 길게 눌러 직접 복사해 주세요'); getSelection().selectAllChildren(document.querySelector('.mail')); });
 });
 </script>
 </body>
