@@ -39,7 +39,7 @@ window.PROJECTS = [
     title: "Fluffent",
     subtitle: "얼어붙은 영어를 포근하게",
     description: "상사에게도 친구에게도 딱 맞는 영어 말투를, 꽁꽁 언 다섯 친구를 녹이며 연습하는 웹 앱이에요. 말을 건넬수록 친구가 녹고, 녹은 친구는 내 캐릭터에게 옷을 선물해요.",
-    tags: ["HTML/CSS", "JavaScript", "Cloudflare Workers", "GitHub Pages"],
+    tags: ["Claude Code", "HTML/CSS", "JavaScript", "Cloudflare Workers", "GitHub Pages"],
     link: "https://yuhongik-del.github.io/fluffent/",
     linkText: "Visit site",
     link2: "https://www.behance.net/gallery/260765113/Fluffent",

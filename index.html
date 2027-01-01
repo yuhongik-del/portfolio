@@ -607,7 +607,8 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
 
 <div class="toast" id="toast" role="status" aria-live="polite">이메일 주소를 복사했어요</div>
 
-<script src="projects.js"></script>
+<!-- projects.js 는 고친 내용이 바로 보이도록 매번 새로 받아와요 -->
+<script>document.write('<script src="projects.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 /* ===== 작품 폴더 만들기 (내용은 projects.js) ===== */
 (function renderProjects(){
