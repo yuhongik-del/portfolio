@@ -225,6 +225,8 @@ section{padding:100px 0}
 .ftags span{border:1.5px solid currentColor;border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:600}
 .view{display:inline-flex;align-items:center;gap:6px;margin-top:26px;font-weight:700;border-bottom:1.5px solid currentColor;padding-bottom:2px;transition:gap .25s}
 @media (hover:hover){.view:hover{gap:14px}}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 30px;margin-top:26px}
+.links .view{margin-top:0}
 .view.soon{border-bottom-style:dashed;opacity:.75}
 @media (hover:hover){.view.soon:hover{gap:6px}}
 .frame{position:relative;background:#fff;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:rotate(1.5deg);transition:transform .5s var(--ease-pop)}
@@ -638,7 +640,10 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
     if (tags.length) { const t = el('div', 'ftags'); tags.forEach(x => t.append(el('span', '', x))); txt.append(t); }
     let frame;
     if (link) {
-      const a = el('a', 'view', label + ' '); a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.insertAdjacentHTML('beforeend', ICON); txt.append(a);
+      const mk = (href, text) => { const a = el('a', 'view', text + ' '); a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.insertAdjacentHTML('beforeend', ICON); return a; };
+      const link2 = str(p.link2);
+      if (link2) { const row = el('div', 'links'); row.append(mk(link, label), mk(link2, str(p.link2Text) || 'Behance')); txt.append(row); }
+      else txt.append(mk(link, label));
       frame = el('a', 'frame'); frame.href = link; frame.target = '_blank'; frame.rel = 'noopener'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true');
     } else frame = el('div', 'frame');
     frame.append(el('span', 'tape'), el('span', 'tape r'));

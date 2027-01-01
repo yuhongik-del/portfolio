@@ -22,6 +22,8 @@
      tags        사용한 툴이나 분야
      link        눌렀을 때 열릴 주소 (Behance, 사이트 등)
      linkText    링크 글씨 (비우면 "View project")
+     link2       두 번째 버튼 주소 (예: 사이트와 Behance를 따로 보여줄 때, 없으면 "")
+     link2Text   두 번째 버튼 글씨 (비우면 "Behance")
      image       썸네일 사진 경로 (assets 폴더에 올린 파일, 가로형 16:10 추천)
      imageAlt    사진 설명 (화면 낭독기용, 한 문장)
      imageFit    "cover" = 꽉 채우기 / "contain" = 잘리지 않게 전체 보이기
@@ -40,6 +42,8 @@ window.PROJECTS = [
     tags: ["After Effects", "Figma", "Illustrator", "Photoshop"],
     link: "https://www.behance.net/gallery/260229347/Hankook_Tea-motion-graphic-video",
     linkText: "",
+    link2: "",
+    link2Text: "",
     image: "assets/hankook-tea.jpg",
     imageAlt: "한국제다 인포그래픽 비디오 썸네일: 찻잎을 따는 손 일러스트",
     imageFit: "cover",
@@ -56,6 +60,8 @@ window.PROJECTS = [
     tags: ["Unreal Engine", "After Effects", "Pixabay"],
     link: "https://www.behance.net/gallery/260229723/Journalists-room",
     linkText: "",
+    link2: "",
+    link2Text: "",
     image: "assets/journalists-room.jpg",
     imageAlt: "소년기자의 방 시네마틱 장면: 햇살이 드는 책상과 타자기",
     imageFit: "cover",
@@ -72,6 +78,8 @@ window.PROJECTS = [
     tags: ["Photoshop", "ChatGPT"],
     link: "https://www.behance.net/gallery/255158095/_",
     linkText: "",
+    link2: "",
+    link2Text: "",
     image: "assets/spicat.jpg",
     imageAlt: "스피캣 카드 콘텐츠 디자인 썸네일",
     imageFit: "contain",
@@ -88,6 +96,8 @@ window.PROJECTS = [
     tags: ["Claude Code", "Netlify", "Illustrator", "After Effects", "GitHub"],
     link: "https://tteukken.netlify.app/#/",
     linkText: "Visit site",
+    link2: "",
+    link2Text: "",
     image: "assets/tteukkeun.jpg",
     imageAlt: "뜨끈 유형 테스트 첫 화면: 뚝배기 속 캐릭터 일러스트와 오늘의 매움지수 질문",
     imageFit: "cover",
@@ -104,6 +114,8 @@ window.PROJECTS = [
     tags: ["HTML/CSS", "JavaScript", "Cloudflare Workers", "GitHub Pages"],
     link: "https://yuhongik-del.github.io/fluffent/",
     linkText: "Visit site",
+    link2: "https://www.behance.net/gallery/260765113/Fluffent",
+    link2Text: "Behance",
     image: "assets/fluffent.jpg",
     imageAlt: "Fluffent 첫 화면: 꽁꽁 언 다섯 털뭉치 친구와 '영어로 말할수록 친구도 나도 자라요' 문구",
     imageFit: "cover",
