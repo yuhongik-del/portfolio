@@ -207,7 +207,9 @@ section{padding:100px 0}
 .folders{position:relative}
 .folder{position:sticky;top:84px;margin-bottom:70px}
 .folder:last-child{margin-bottom:0}
-.tab{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:42px;font-weight:700;font-size:.9rem;letter-spacing:-.01em;padding:0 48px 0 20px;margin-left:calc(var(--i) * 170px);margin-bottom:-1px;
+.folders-empty{font-weight:600;padding:40px 0}
+.folders-empty a{border-bottom:2px solid currentColor}
+.tab{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;height:42px;font-weight:700;font-size:.9rem;letter-spacing:-.01em;padding:0 48px 0 20px;margin-left:calc(var(--i) * min(170px, (100% - 230px) / max(var(--n, 5) - 1, 1)));margin-bottom:-1px;
   clip-path:polygon(0 0,80% 0,100% 100%,0 100%)}
 .fbody{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;padding:46px 46px 50px;min-height:440px;align-items:center}
 .f-navy .tab,.f-navy .fbody{background:var(--ink);color:#fff}
@@ -374,7 +376,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
   .hint svg{display:none}
   .pill{left:-6px;bottom:-34px;font-size:1.25rem}
   .folder{position:relative;top:auto;margin-bottom:28px}
-  .tab{margin-left:calc(var(--i) * 30px);padding:0 40px 0 16px}
+  .tab{margin-left:calc(var(--i) * min(30px, (100% - 190px) / max(var(--n, 5) - 1, 1)));padding:0 40px 0 16px}
   .fbody{grid-template-columns:1fr;padding:30px 24px 34px;gap:30px;min-height:0}
   .play-grid{grid-template-columns:1fr}
   .sky .squig,.mailbox svg{display:none}
@@ -434,7 +436,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
   <div class="mmenu" id="mmenu">
     <a href="#top">Home <span>hi!</span></a>
     <a href="#about">About <span>it's me</span></a>
-    <a href="#work">Work <span>5 projects</span></a>
+    <a href="#work">Work <span id="mcount">5 projects</span></a>
     <a href="#playground">Playground <span>for fun</span></a>
     <a href="#contact">Contact me <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5L13.5 8 9 12.5"/></svg></a>
   </div>
@@ -516,10 +518,7 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
 </section>
 
 <!-- ================= Work =================
-  폴더 하나 = 프로젝트 하나. <article> 하나를 복사해서 내용만 바꾸면 돼요.
-  · style="--i:0" : 탭 위치 순서 (0, 1, 2, 3 …)
-  · 색상 클래스 : f-navy(검정) / f-yellow / f-blue / f-gray
-  · data-video : 썸네일 루프 영상 경로 (예: "assets/project1.mp4") → 마우스를 올리면 재생
+  작품 폴더 내용은 projects.js 에서 고쳐요. (제목, 설명, 사진, 링크, 색, 순서)
 ========================================= -->
 <section id="work">
   <div class="wrap">
@@ -528,90 +527,11 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
         <span class="hand-label">selected works</span>
         <h2 class="big-head">Drawn, then<br><span class="hl-tag">moved</span></h2>
       </div>
-      <span class="count">5 projects · 2026</span>
+      <span class="count" id="pcount">5 projects · 2026</span>
     </div>
 
-    <div class="folders">
-      <article class="folder f-yellow" style="--i:0" data-video="">
-        <span class="tab">Hankook Tea</span>
-        <div class="fbody">
-          <div>
-            <span class="date lbl">2026 · Motion Graphics</span>
-            <h3>한국제다 리브랜딩<small>인포그래픽 비디오</small></h3>
-            <p>국내 70년 전통차 브랜드 '한국제다'의 이야기를 담은 인포메이션 영상 디자인 프로젝트예요.</p>
-            <div class="ftags"><span>After Effects</span><span>Figma</span><span>Illustrator</span><span>Photoshop</span></div>
-            <a class="view" href="https://www.behance.net/gallery/260229347/Hankook_Tea-motion-graphic-video" target="_blank" rel="noopener">View project <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
-          </div>
-          <a class="frame" href="https://www.behance.net/gallery/260229347/Hankook_Tea-motion-graphic-video" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
-            <div class="media"><img src="assets/hankook-tea.jpg" alt="한국제다 인포그래픽 비디오 썸네일: 찻잎을 따는 손 일러스트" loading="lazy"><span class="peek">View project <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></div>
-          </a>
-        </div>
-      </article>
-
-      <article class="folder f-blue" style="--i:1" data-video="">
-        <span class="tab">Journalist's Room</span>
-        <div class="fbody">
-          <div>
-            <span class="date lbl">2026 · 3D Motion Graphics</span>
-            <h3>소년기자의 방</h3>
-            <p>언리얼 엔진으로 구현한 소년기자의 방. 공간의 분위기를 따라가는 인테리어 시네마틱 영상이에요.</p>
-            <div class="ftags"><span>Unreal Engine</span><span>After Effects</span><span>Pixabay</span></div>
-            <a class="view" href="https://www.behance.net/gallery/260229723/Journalists-room" target="_blank" rel="noopener">View project <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
-          </div>
-          <a class="frame" href="https://www.behance.net/gallery/260229723/Journalists-room" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
-            <div class="media"><img src="assets/journalists-room.jpg" alt="소년기자의 방 시네마틱 장면: 햇살이 드는 책상과 타자기" loading="lazy"><span class="peek">View project <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></div>
-          </a>
-        </div>
-      </article>
-
-      <article class="folder f-navy" style="--i:2" data-video="">
-        <span class="tab">Spicat</span>
-        <div class="fbody">
-          <div>
-            <span class="date lbl">2026 · Card Content Design</span>
-            <h3>스피캣 카드 콘텐츠 디자인</h3>
-            <p>기록, 정리, 가계부까지. AI 음성인식 라이프스타일 앱 '스피캣'의 카드 콘텐츠를 디자인했어요.</p>
-            <div class="ftags"><span>Photoshop</span><span>ChatGPT</span></div>
-            <a class="view" href="https://www.behance.net/gallery/255158095/_" target="_blank" rel="noopener">View project <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
-          </div>
-          <a class="frame" href="https://www.behance.net/gallery/255158095/_" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
-            <div class="media contain"><img src="assets/spicat.jpg" alt="스피캣 카드 콘텐츠 디자인 썸네일" loading="lazy"><span class="peek">View project <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></div>
-          </a>
-        </div>
-      </article>
-
-      <article class="folder f-gray" style="--i:3" data-video="">
-        <span class="tab">K-Tteukkeun</span>
-        <div class="fbody">
-          <div>
-            <span class="date lbl">2026 · Web · Motion · Branding</span>
-            <h3>K-뜨끈 유형 테스트</h3>
-            <p>한국의 '뚝배기'와 스페인의 '소브레메사' 문화가 만난 로컬라이제이션 브랜딩 프로젝트예요. 웹, 모션, 캐릭터와 굿즈까지 브랜드 전체를 디자인했어요.</p>
-            <div class="ftags"><span>Claude Code</span><span>Netlify</span><span>Illustrator</span><span>After Effects</span><span>GitHub</span></div>
-            <a class="view" href="https://tteukken.netlify.app/#/" target="_blank" rel="noopener">Visit site <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
-          </div>
-          <a class="frame" href="https://tteukken.netlify.app/#/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
-            <div class="media"><img src="assets/tteukkeun.jpg" alt="뜨끈 유형 테스트 첫 화면: 뚝배기 속 캐릭터 일러스트와 오늘의 매움지수 질문" loading="lazy"><span class="peek">Visit site <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></div>
-          </a>
-        </div>
-      </article>
-
-      <article class="folder f-navy" style="--i:4" data-video="">
-        <span class="tab">This website</span>
-        <div class="fbody">
-          <div>
-            <span class="date lbl">2026 · Web Design &amp; Development</span>
-            <h3>Hyun 포트폴리오 웹사이트<small>Built with Claude Code</small></h3>
-            <p>레퍼런스 수집부터 디자인, 코딩, 배포까지 Claude Code와 함께 직접 기획하고 만든 포트폴리오 사이트예요. 지금 보고 계신 바로 이 사이트랍니다!</p>
-            <div class="ftags"><span>Claude Code</span><span>HTML/CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
-            <a class="view" href="https://github.com/yuhongik-del/portfolio" target="_blank" rel="noopener">View code on GitHub <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a>
-          </div>
-          <a class="frame" href="https://github.com/yuhongik-del/portfolio" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="tape"></span><span class="tape r"></span>
-            <div class="media"><img src="assets/portfolio-site.jpg" alt="Hyun 포트폴리오 웹사이트 첫 화면" loading="lazy"><span class="peek">View code on GitHub <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span></div>
-          </a>
-        </div>
-      </article>
-    </div>
+    <!-- 작품 폴더는 projects.js 파일에서 만들어져요. 내용은 그 파일에서 고쳐 주세요. -->
+    <div class="folders" id="folders"></div>
 
     <a class="more-cta reveal" href="https://www.behance.net/ddbetruth" target="_blank" rel="noopener">
       <span class="mc-badge">Bē</span>
@@ -685,7 +605,55 @@ footer{border-top:1.5px solid var(--rule);padding:22px 24px;display:flex;justify
 
 <div class="toast" id="toast" role="status" aria-live="polite">이메일 주소를 복사했어요</div>
 
+<script src="projects.js"></script>
 <script>
+/* ===== 작품 폴더 만들기 (내용은 projects.js) ===== */
+(function renderProjects(){
+  const box = document.getElementById('folders');
+  const list = Array.isArray(window.PROJECTS) ? window.PROJECTS.filter(p => p && typeof p === 'object') : [];
+  if (!list.length) {
+    box.innerHTML = '<p class="folders-empty">작업은 <a href="https://www.behance.net/ddbetruth" target="_blank" rel="noopener">Behance</a>에서 볼 수 있어요.</p>';
+    document.getElementById('pcount').textContent = ''; document.getElementById('mcount').textContent = '';
+    console.warn('[portfolio] projects.js 를 읽지 못했어요. 따옴표와 쉼표를 확인해 주세요.');
+    return;
+  }
+  const ICON = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg>';
+  const COLORS = {yellow:'f-yellow', blue:'f-blue', black:'f-navy', navy:'f-navy', gray:'f-gray', grey:'f-gray'};
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const str = v => (typeof v === 'string' ? v.trim() : '');
+  box.style.setProperty('--n', list.length);
+  list.forEach((p, i) => {
+    const link = str(p.link), label = str(p.linkText) || 'View project';
+    const art = el('article', 'folder ' + (COLORS[str(p.color).toLowerCase()] || 'f-gray'));
+    art.style.setProperty('--i', i);
+    if (str(p.video)) art.dataset.video = str(p.video);
+    art.append(el('span', 'tab', str(p.tab) || str(p.title) || 'Project'));
+    const body = el('div', 'fbody'), txt = el('div');
+    if (str(p.category)) txt.append(el('span', 'date lbl', str(p.category)));
+    const h = el('h3', '', str(p.title));
+    if (str(p.subtitle)) h.append(el('small', '', str(p.subtitle)));
+    txt.append(h);
+    if (str(p.description)) txt.append(el('p', '', str(p.description)));
+    const tags = Array.isArray(p.tags) ? p.tags.map(str).filter(Boolean) : [];
+    if (tags.length) { const t = el('div', 'ftags'); tags.forEach(x => t.append(el('span', '', x))); txt.append(t); }
+    let frame;
+    if (link) {
+      const a = el('a', 'view', label + ' '); a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.insertAdjacentHTML('beforeend', ICON); txt.append(a);
+      frame = el('a', 'frame'); frame.href = link; frame.target = '_blank'; frame.rel = 'noopener'; frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true');
+    } else frame = el('div', 'frame');
+    frame.append(el('span', 'tape'), el('span', 'tape r'));
+    const media = el('div', 'media' + (str(p.imageFit) === 'contain' ? ' contain' : ''));
+    if (str(p.imageBg)) media.style.background = str(p.imageBg);
+    if (str(p.image)) { const img = el('img'); img.src = str(p.image); img.alt = str(p.imageAlt); img.loading = 'lazy'; media.append(img); }
+    if (link) { const pk = el('span', 'peek', label + ' '); pk.insertAdjacentHTML('beforeend', ICON); media.append(pk); }
+    frame.append(media);
+    body.append(txt, frame); art.append(body); box.append(art);
+  });
+  const n = list.length + (list.length === 1 ? ' project' : ' projects');
+  document.getElementById('pcount').textContent = n + ' · 2026';
+  document.getElementById('mcount').textContent = n;
+})();
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* 커스텀 커서 */
